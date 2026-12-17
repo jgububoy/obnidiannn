@@ -7,7 +7,7 @@ title: 🔥 Wellcome To Vault
 .
 > [!NOTE] **ძირითადი სექციები:**
 > - [[Apple]]
-> - [[Cisco]]
+> - [[Electro]]
 > - [[Git]]
 > - [[Linux]]
 > - [[Windows]]
