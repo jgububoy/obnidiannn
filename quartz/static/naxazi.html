@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ელექტრო გეგმა</title>
+<meta name="claude:search" content="ბინის გეგმისა და ელექტრო ნახაზის სახაზავი ხელსაწყო: კედლები, ზომები, როზეტები, ჩამრთველები, სანათები, კაბელი და კომენტარები. Floor plan and electrical wiring drawing editor in Georgian.">
+<style>
+:root{color-scheme:light;--bg:#e8ecef;--pn:#fff;--tx:#17232d;--ac:#0b62a8;--ln:#c4cdd5;box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#121a21;--pn:#1c2730;--tx:#e6edf2;--ac:#4aa8ee;--ln:#364551}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#121a21;--pn:#1c2730;--tx:#e6edf2;--ac:#4aa8ee;--ln:#364551}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--tx);font:14px system-ui,sans-serif;display:flex;flex-direction:column}
+.bar{display:flex;flex-wrap:wrap;gap:4px;padding:6px;background:var(--pn);border-bottom:1px solid var(--ln);align-items:center}
+button,input,select{font:inherit;color:inherit;background:var(--pn);border:1px solid var(--ln);border-radius:4px;padding:6px 9px}
+button[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:var(--pn)}
+input{width:11em}
+#s{flex:1;min-height:0;width:100%;background:#fff;touch-action:none}
+[hidden]{display:none!important}
+#info{padding:6px 10px;background:var(--pn);border-top:1px solid var(--ln)}
+.bar{gap:6px;padding:8px}
+button,select,input{border-radius:9px;transition:background .12s,box-shadow .12s,transform .12s}
+button{cursor:pointer}button:hover{border-color:var(--ac);box-shadow:0 2px 8px #0002}button:active{transform:translateY(1px)}
+button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+#tools{flex-wrap:nowrap;overflow-x:auto}
+#tools button{position:relative;flex:1 0 auto;max-width:96px;min-width:66px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 6px 6px;font-size:12px;white-space:nowrap}
+#tools svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#tools small{position:absolute;top:3px;right:5px;font-size:9px;opacity:.6}
+#tools button{background:#cfd5db;border-color:#aeb7c0;color:#111a22}
+@media(prefers-color-scheme:dark){#tools button{background:#3a4652;border-color:#55636f;color:#f2f6f9}}
+#tools button[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:var(--pn);box-shadow:0 3px 10px #0b62a855}
+#save{background:var(--ac);border-color:var(--ac);color:var(--pn)}
+</style>
+<style>
+:root{--pn:#fff;--tx:#1b1b1f;--ac:#6965db;--ln:#e6e6ec;--btn:#f1f0f4;--on:#e0dfff;--ontx:#30286e;--sh:0 0 1px #0003,0 2px 4px #0000000a,0 7px 14px #0000000d}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--pn:#232329;--tx:#e3e3e8;--ac:#a8a5ff;--ln:#3a3a43;--btn:#2e2d39;--on:#403e6a;--ontx:#e8e7ff}}
+:root[data-theme=dark]{--pn:#232329;--tx:#e3e3e8;--ac:#a8a5ff;--ln:#3a3a43;--btn:#2e2d39;--on:#403e6a;--ontx:#e8e7ff}
+body{position:relative;overflow:hidden;-webkit-user-select:none;user-select:none}input{-webkit-user-select:text;user-select:text}
+#s{position:absolute;inset:0;height:100%}
+button,input,select{border:1px solid transparent;background:var(--btn);border-radius:8px}
+input,select{border-color:var(--ln);background:var(--pn)}
+button:hover{border-color:var(--ac);box-shadow:none}
+button[aria-pressed=true],#opts button[aria-pressed=true]{background-color:var(--on);border-color:var(--ac);color:var(--ontx)}
+svg.ic,.isle button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.isle{position:absolute;z-index:2;background:var(--pn);border-radius:12px;box-shadow:var(--sh);display:flex;gap:4px;padding:5px;align-items:center}
+.isle button{width:38px;height:38px;padding:0;display:grid;place-items:center;background:transparent}
+#tools.bar{position:absolute;z-index:3;top:12px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 16px);box-sizing:border-box;border:0;border-radius:12px;box-shadow:var(--sh);padding:5px;gap:3px;background:var(--pn)}
+#tools button{flex:0 0 40px;min-width:40px;height:40px;padding:0;justify-content:center;font-size:0;background:transparent;border-color:transparent;color:var(--tx)}
+#tools button:hover{background:var(--btn)}
+#tools button[aria-pressed=true]{background:var(--on);color:var(--ontx);border-color:transparent;box-shadow:none}
+#tools svg{width:19px;height:19px;stroke-width:1.7}
+#tools small{top:auto;bottom:2px;right:4px;font-size:9px}
+#dock{left:12px;bottom:12px}#zoom{left:262px;bottom:12px}
+#zoom #zpc{width:58px;font-size:13px}#zoom button{font-size:18px}
+#pal[aria-expanded=true],#mb[aria-expanded=true]{background:var(--on);color:var(--ontx)}
+#menu{position:absolute;z-index:5;left:12px;bottom:66px;width:240px;max-height:calc(100% - 90px);overflow:auto;background:var(--pn);border-radius:12px;box-shadow:var(--sh);padding:8px;display:flex;flex-direction:column;gap:2px}
+#menu button{text-align:left;background:transparent;display:flex;gap:10px;align-items:center}
+#menu button:hover{background:var(--btn)}#menu select{margin:4px 0}
+#prop.bar{position:absolute;z-index:4;left:12px;bottom:66px;width:246px;box-sizing:border-box;max-height:calc(100% - 140px);overflow:auto;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:12px;padding:14px;border:0;border-radius:12px;box-shadow:var(--sh);font-size:13px}
+body.noprop #prop:not(:has(#val:not([hidden]))){display:none}
+#prop>*{flex:none}#lenbox,#opts{display:flex;flex-direction:column;gap:12px}#lenbox:empty,#opts:empty{display:none}
+#prop label{display:flex;flex-direction:column;gap:5px}
+#prop input,#opts input{width:100%!important;box-sizing:border-box}
+#opts>span{display:flex!important;flex-wrap:wrap;gap:6px!important;margin:0!important;align-items:center}
+#opts>span[data-h]::before{content:attr(data-h);width:100%}
+#opts button{padding:6px 9px}
+#opts button[style*=background]{width:30px!important;height:30px!important;margin:0!important;padding:0;border:2px solid var(--pn)!important}
+#opts button[style*=background][aria-pressed=true],#opts button[style*="var(--tx)"]{outline:2px solid var(--ac);outline-offset:1px}
+#info{position:absolute;right:12px;bottom:12px;max-width:calc(100% - 470px);max-height:44px;overflow:auto;background:var(--pn);border:0;border-radius:10px;box-shadow:var(--sh);font-size:12px}
+dialog{background:var(--pn);color:var(--tx);border:1px solid var(--ln);border-radius:12px}
+@media(max-width:800px){#tools.bar{top:8px}#info{top:66px;bottom:auto;right:8px;left:8px;max-width:none;max-height:32px}#prop.bar,#menu{bottom:66px}}
+</style>
+</head>
+<body>
+<div class="bar" id="tools"></div>
+<div class="bar">
+<button id="undo">უკან</button><button id="del">წაშლა</button>
+<button id="zi" aria-label="გადიდება">+</button><button id="zo" aria-label="დაპატარავება">−</button>
+<button id="ex">ნიმუში</button><button id="clr">ახალი</button>
+<button id="save">💾 შენახვა (Ctrl+S)</button><select id="fmt" aria-label="ექსპორტის ფორმატი"><option value="png">PNG</option><option value="pdf">PDF</option></select><button id="png">მთლიანის ექსპორტი</button><button id="close">დახურვა</button>
+</div>
+<div class="bar" id="prop" hidden><span id="lenbox"></span><span id="opts"></span><label for="val" id="lab"></label><input id="val"><button id="ok">შეცვლა</button></div>
+<svg id="s" xmlns="http://www.w3.org/2000/svg"></svg>
+<div id="info" aria-live="polite"></div>
+<dialog id="keys" style="max-width:min(34em,92vw);max-height:85vh;background:var(--pn);color:var(--tx);border:1px solid var(--ln);border-radius:12px"><h3 style="margin-top:0">კლავიშთა კომბინაციები</h3><table id="keyrows" style="border-collapse:collapse;width:100%"></table><form method="dialog" style="text-align:right;margin-top:10px"><button>დახურვა</button></form></dialog>
+<dialog id="ask"><p>შევინახო ცვლილებები ცალკე HTML ფაილად?</p><form method="dialog"><button value="yes">შენახვა</button> <button value="no">არ შეინახო</button> <button value="">გაუქმება</button></form></dialog>
+<script type="application/json" id="data">null</script>
+<script>
+const SRC=document.documentElement.outerHTML;
+const $=i=>document.getElementById(i),S=$('s');
+const T={sel:'არჩევა',hand:'ხელი ✋',wall:'კედელი',door:'კარი',win:'ფანჯარა',sock:'როზეტი',sw:'ჩამრთველი',lamp:'სანათი',mat:'მასალები',cable:'კაბელი',dim:'ზომა',note:'კომენტარი',fig:'ფიგურები',crop:'ჩარჩო',furn:'ავეჯი'};
+const two=['wall','door','win','cable','dim','fig'];
+const w=(a,b,c,d)=>({t:'wall',a,b,c,d}),o=(t,a,b,c,d)=>({t,a,b,c,d}),p=(t,a,b,text)=>({t,a,b,text});
+const sample=()=>[w(0,0,600,0),w(600,0,600,500),w(600,500,0,500),w(0,500,0,0),w(400,0,400,500),w(400,250,600,250),
+o('door',400,330,400,420),o('door',400,100,400,180),o('door',600,370,600,460),o('win',100,0,280,0),o('win',0,180,0,320),
+p('panel',580,480),p('sock',20,60),p('sock',20,440),p('sock',320,480),p('sock',580,30),p('sock',500,230),p('sw',420,310),p('sw',420,200),
+p('lamp',200,250),p('lamp',500,125),p('lamp',500,375),
+o('cable',580,480,320,480),o('cable',320,480,20,440),o('cable',420,310,200,250),o('cable',420,200,500,125),
+o('dim',0,-50,400,-50),o('dim',400,-50,600,-50),o('dim',-50,0,-50,500),p('note',60,380,'როზეტები: h=30 სმ'),p('note',430,530,'ფარი: h=150 სმ')];
+let D,H=[],tool='sel',sel=-1,drag=null,view={x:-120,y:-120,w:840},save=true;
+D=JSON.parse($('data').textContent);
+if(!Array.isArray(D))D=[];
+const mig=a=>{a.forEach(e=>{if(e.t=='panel'){e.t='part';e.kind='panel'}if(e.t=='sock'&&e.n){if(e.n>1&&!e.text)e.text=e.n+' ცალი';delete e.n}if(e.t=='dim'&&e.text===undefined)e.text=String(Math.round(Math.hypot(e.c-e.a,e.d-e.b)))});return a};mig(D);
+let saved;const store=()=>{};
+const push=()=>{H.push(JSON.stringify(D));if(H.length>60)H.shift()};
+const len=e=>Math.hypot(e.c-e.a,e.d-e.b);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const ln=(a,b,c,d,col,wd,x='')=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${col}" stroke-width="${wd}" ${x}/>`;
+const tx=(x,y,s,col='#17232d',z=16)=>`<text x="${x}" y="${y}" fill="${col}" font-size="${z}" font-family="sans-serif" text-anchor="middle">${esc(s)}</text>`;
+const ci=(x,y,r,col)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="${col}" stroke-width="3"/>`;
+const wallExt=(e,X,Y)=>{let x=0;const l=len(e)||1;for(const u of D){if(u===e||u.t!='wall')continue;const dx=u.c-u.a,dy=u.d-u.b,L=Math.hypot(dx,dy)||1;if(Math.abs((e.c-e.a)*dy-(e.d-e.b)*dx)/(l*L)<.1)continue;const t=Math.max(0,Math.min(1,((X-u.a)*dx+(Y-u.b)*dy)/(L*L)));x=Math.max(x,(u.th||12)/2-Math.hypot(X-u.a-t*dx,Y-u.b-t*dy))}return x};
+const quad=(e,i=0)=>{const l=len(e)||1,h=Math.max(.1,(e.th||12)/2-i),vx=(e.c-e.a)/l,vy=(e.d-e.b)/l,s=wallExt(e,e.a,e.b)-i,f=wallExt(e,e.c,e.d)-i,a=e.a-vx*s,b=e.b-vy*s,c=e.c+vx*f,d=e.d+vy*f,ux=vx*h,uy=vy*h;return`${a-uy},${b+ux} ${c-uy},${d+ux} ${c+uy},${d-ux} ${a+uy},${b-ux}`};
+const thick=o=>{const x=(o.a+o.c)/2,y=(o.b+o.d)/2;let m=12;for(const e of D)if(e.t=='wall'){const dx=e.c-e.a,dy=e.d-e.b,t=Math.max(0,Math.min(1,((x-e.a)*dx+(y-e.b)*dy)/(dx*dx+dy*dy||1)));if(Math.hypot(x-e.a-t*dx,y-e.b-t*dy)<=(e.th||12)/2+5)m=Math.max(m,e.th||12)}return m+2};
+const PAT=`<pattern id="bearing" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#5a2a2a"/><path d="M0 0V8" stroke="#e9b4a8" stroke-width="2"/></pattern><pattern id="brick" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#f6d5c4"/><path d="M0 0V10" stroke="#b4471f" stroke-width="3"/></pattern><pattern id="concrete" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#b9bec3"/><circle cx="3" cy="4" r="1.6" fill="#4d545a"/><path d="M8 12l3-5 2 5Z" fill="#4d545a"/></pattern><pattern id="gypsum" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#e4f1e2"/><path d="M0 0L12 12M12 0L0 12" stroke="#4d8a58" stroke-width="1"/></pattern>`;
+function wallStyle(e){const cur={mat:last.mat,th:last.th,...(e.t=='wall'?{mat:e.mat||'',th:e.th||12}:{})};
+const set=(k,v)=>{if(e.t=='wall'){push();e[k]=v;store()}last[k]=v;fill();draw()};
+[['mat',[['','შავი'],['bearing','მთავარი'],['brick','აგური'],['concrete','ბეტონი'],['gypsum','გიფსოკარდონი']]],['th',[[7.5,'7.5'],[10,'10'],[12,'12'],[20,'20'],[25,'25'],[38,'38']]]].forEach(([k,list])=>{const g=document.createElement('span');g.style.cssText='display:inline-block;margin:2px 10px 2px 0';if(k=='th')g.append('სისქე (სმ) ');list.forEach(([v,name])=>{const x=document.createElement('button');x.type='button';x.textContent=name;x.setAttribute('aria-pressed',cur[k]===v);x.onclick=()=>set(k,v);g.append(x)});
+if(k=='th'){const i=document.createElement('input');i.type='number';i.min=1;i.style.width='5em';i.value=cur.th;i.setAttribute('aria-label','სისქე სმ');i.onchange=()=>{if(+i.value>0)set('th',+i.value)};i.onkeydown=q=>{if(q.key=='Enter')i.blur()};g.append(' ',i)}$('opts').append(g)})}
+const small=(a,b,k,g)=>`<g transform="translate(${a} ${b}) scale(${k}) translate(${-a} ${-b})">${g}</g>`;
+const PARTS={panel:['ფარი','',30,20],jbox:['სამონტაჟე კოლოფი','',14,11.2],back:['საროზეტე კოლოფი','○',8,8],breaker:['ავტომატი','A',10,14],rcd:['УЗО','УЗ',14,14],meter:['მრიცხველი','kWh',20,16],net:['ინტერნეტი','LAN',10,10],tv:['ტელევიზია','TV',10,10],bell:['ზარი','BEL',10,10],fan:['ვენტილატორი','✣',14,14],boiler:['ბოილერი','B',20,20],ground:['დამიწება','⏚',10,10]};
+function partShape(e,col){const[,lab,W,H]=PARTS[e.kind]||PARTS.jbox,z=e.sz||1,w=W*z,h=H*z,c=e.col||'#17232d',{a,b}=e,x=a-w/2,y=b-h/2,round=e.kind=='back'||e.kind=='fan';
+let g=col?`<rect x="${x-4}" y="${y-4}" width="${w+8}" height="${h+8}" fill="${col}" opacity=".3"/>`:'';
+g+=round?ci(a,b,w/2,c).replace('stroke-width="3"','stroke-width="1.2"'):`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#fff" stroke="${c}" stroke-width="1.2"/>`;
+if(e.kind=='panel')g+=`<path d="M${x} ${y+h}L${x+w} ${y}V${y+h}Z" fill="${c}"/>`;
+else if(e.kind=='jbox'){}
+else g+=tx(a,b+h*.15,lab,c,Math.min(h*.6,w/(lab.length*.65)));
+return g+String(e.text||'').split(';').map((q,i)=>q.trim()?tx(a,y+h+11+13*i,q.trim(),c,11):'').join('')}
+function partOpts(e){const row=()=>{const g=document.createElement('span');g.style.cssText='display:flex;flex-wrap:wrap;gap:4px;margin:3px 0;align-items:center';$('opts').append(g);return g};
+const btn=(g,name,on,fn)=>{const x=document.createElement('button');x.type='button';x.textContent=name;x.setAttribute('aria-pressed',on);x.onclick=fn;g.append(x);return x};
+if(tool=='mat'){const g=row();for(const k in PARTS)btn(g,PARTS[k][0],last.kind==k,()=>{last.kind=k;sel=-1;fill();draw()})}
+if(e.t!='part')return;const set=(k,v,l)=>{push();e[k]=last[l]=v;store();fill();draw()},g=row();
+[['#17232d','შავი'],['#0b62a8','ლურჯი'],['#d4361f','წითელი'],['#14804a','მწვანე'],['#e08600','ნარინჯისფერი'],['#8a3fb5','იასამნისფერი']].forEach(([v,name])=>{const on=(e.col||'#17232d')==v,x=btn(g,'',on,()=>set('col',v,'pcol'));x.title=name;x.setAttribute('aria-label',name);x.style.cssText=`background:${v};width:30px;height:30px;border:3px solid ${on?'var(--tx)':'var(--pn)'}`});
+[[.7,'პატარა'],[1,'საშუალო'],[1.5,'დიდი']].forEach(([v,name])=>btn(g,name,(e.sz||1)==v,()=>set('sz',v,'psz')));
+const i=document.createElement('input');let first=true;i.style.width='min(20em,90vw)';i.placeholder='კომენტარი (; ახალი ხაზი)';i.setAttribute('aria-label','კომენტარი');i.value=e.text||'';i.oninput=()=>{if(first){push();first=false}e.text=i.value;store();draw()};i.onkeydown=q=>{if(q.key=='Enter'||q.key=='Escape')i.blur()};g.append(i)}
+const tag=e=>e.kind=='power'?`${e.cores||3}×${e.sec||2.5}`:e.kind=='net'?'UTP':e.kind=='corr'?`გოფრა Ø${e.dia||20}`:'';
+function halfway(q){const L=q.slice(1).map((p,i)=>Math.hypot(p[0]-q[i][0],p[1]-q[i][1]));let h=L.reduce((s,v)=>s+v,0)/2,i=0;while(i<L.length-1&&h>L[i])h-=L[i++];const t=L[i]?h/L[i]:0;return[q[i][0]+(q[i+1][0]-q[i][0])*t,q[i][1]+(q[i+1][1]-q[i][1])*t]}
+const FIG={rect:'▭ მართკუთხედი',ell:'◯ წრე / ელიფსი',diam:'◇ რომბი',tri:'△ სამკუთხედი',hex:'⬡ ექვსკუთხედი',star:'☆ ვარსკვლავი',line:'╱ ხაზი',arrow:'→ ისარი'};
+const open2=e=>e.kind=='line'||e.kind=='arrow';
+function figPts(e){const{a,b,c,d,kind}=e;if(open2(e))return[[a,b],[c,d]];
+const x=(a+c)/2,y=(b+d)/2,rx=Math.abs(c-a)/2,ry=Math.abs(d-b)/2,ring=(n,f=()=>1)=>Array.from({length:n},(_,i)=>{const t=i*2*Math.PI/n-Math.PI/2;return[x+rx*f(i)*Math.cos(t),y+ry*f(i)*Math.sin(t)]});
+let q=kind=='ell'?ring(64):kind=='diam'?ring(4):kind=='hex'?ring(6):kind=='star'?ring(10,i=>i%2?.45:1):kind=='tri'?[[x,y-ry],[x+rx,y+ry],[x-rx,y+ry]]:[[x-rx,y-ry],[x+rx,y-ry],[x+rx,y+ry],[x-rx,y+ry]];
+const r=(e.rot||0)*Math.PI/180,co=Math.cos(r),si=Math.sin(r);return q.map(([u,v])=>[x+(u-x)*co-(v-y)*si,y+(u-x)*si+(v-y)*co])}
+function figPath(e){const q=figPts(e),f=p=>p[0].toFixed(1)+' '+p[1].toFixed(1);
+if(open2(e)){let d='M'+f(q[0])+'L'+f(q[1]);if(e.kind=='arrow'){const t=Math.atan2(e.d-e.b,e.c-e.a),L=Math.min(26,len(e)*.4),h=k=>[e.c-L*Math.cos(t+k),e.d-L*Math.sin(t+k)];d+='M'+f(h(.45))+'L'+f(q[1])+'L'+f(h(-.45))}return d}
+if(!e.round||e.kind=='ell')return'M'+q.map(f).join('L')+'Z';
+const n=q.length,near=(p,o)=>{const l=Math.hypot(o[0]-p[0],o[1]-p[1])||1,k=Math.min(20,l*.3)/l;return[p[0]+(o[0]-p[0])*k,p[1]+(o[1]-p[1])*k]};
+return q.map((p,i)=>(i?'L':'M')+f(near(p,q[(i+n-1)%n]))+'Q'+f(p)+' '+f(near(p,q[(i+1)%n]))).join('')+'Z'}
+function figShape(e,col){const d=figPath(e),wd=e.wd||3,st=e.st=='dash'?`stroke-dasharray="${wd*3} ${wd*2.5}"`:e.st=='dot'?`stroke-dasharray="0 ${wd*2.2}"`:'';
+return(col?`<path d="${d}" fill="none" stroke="${col}" stroke-width="${wd+8}" opacity=".35"/>`:'')+`<path d="${d}" opacity="${e.op??1}" fill="${!open2(e)&&e.bg||'none'}" stroke="${e.col||'#17232d'}" stroke-width="${wd}" stroke-linecap="round" stroke-linejoin="round" ${st}/>`}
+function figDist(e,x,y,seg){const q=figPts(e),n=q.length;let m=Infinity,inside=false;
+for(let i=0;i<(open2(e)?n-1:n);i++){const[a,b]=q[i],[c,d]=q[(i+1)%n];m=Math.min(m,seg(a,b,c,d));if((b>y)!=(d>y)&&x<a+(c-a)*(y-b)/(d-b))inside=!inside}
+return !open2(e)&&e.bg&&inside?Math.min(m,6*px()):m}
+function figOpts(e){const real=D.includes(e),cur={...last.fig,...(real?e:{})};
+const set=(k,v)=>{if(real){push();e[k]=v}last.fig[k]=v;store();fill();draw()};
+const row=h=>{const g=document.createElement('span');g.dataset.h=h;g.style.display='flex';$('opts').append(g);return g};
+const btn=(g,name,on,fn)=>{const x=document.createElement('button');x.type='button';x.textContent=name;x.setAttribute('aria-pressed',on);x.onclick=fn;g.append(x);return x};
+const list=(h,k,L,def)=>{const g=row(h);L.forEach(([v,n])=>btn(g,n,(cur[k]??def)===v,()=>set(k,v)))};
+const colors=(h,k,L,def)=>{const g=row(h);L.forEach(([v,n])=>{const x=btn(g,v?'':n,(cur[k]??def)===v,()=>set(k,v));x.title=n;x.setAttribute('aria-label',n);if(v)x.style.background=v});
+const i=document.createElement('input');i.type='color';i.value=cur[k]||'#ffffff';i.title='სხვა ფერი';i.setAttribute('aria-label',h+': სხვა ფერი');i.style.cssText='height:32px;padding:2px';i.onchange=()=>set(k,i.value);g.append(i)};
+list('ფიგურა','kind',Object.entries(FIG),'rect');
+colors('კონტურის ფერი','col',[['#17232d','შავი'],['#d4361f','წითელი'],['#14804a','მწვანე'],['#0b62a8','ლურჯი'],['#e08600','ნარინჯისფერი'],['#8a3fb5','იასამნისფერი']],'#17232d');
+if(!open2(cur))colors('ფონი','bg',[['','არა'],['#ffc9c9','ვარდისფერი'],['#b2f2bb','ღია მწვანე'],['#a5d8ff','ღია ლურჯი'],['#ffec99','ყვითელი'],['#ced4da','ნაცრისფერი']],'');
+list('კონტურის სისქე','wd',[[1.5,'წვრილი'],[3,'საშუალო'],[6,'სქელი'],[10,'ძალიან სქელი']],3);
+list('კონტურის სტილი','st',[['solid','მთელი'],['dash','წყვეტილი'],['dot','წერტილოვანი']],'solid');
+if(!open2(cur)&&cur.kind!='ell')list('კიდეები','round',[[false,'მახვილი'],[true,'მომრგვალებული']],false);
+if(!real){const g=row('გამჭვირვალობა (%)'),i=document.createElement('input');i.type='number';i.min=0;i.max=90;i.value=Math.round((1-(last.fig.op??1))*100);i.setAttribute('aria-label','გამჭვირვალობა');i.onchange=()=>{last.fig.op=(100-Math.max(0,Math.min(90,+i.value||0)))/100};g.append(i)}
+if(!real)return;
+if(!open2(e)){const g=row('მობრუნება (°)'),i=document.createElement('input');i.type='number';i.step=15;i.value=e.rot||0;i.setAttribute('aria-label','მობრუნება');i.onchange=()=>set('rot',(+i.value||0)%360);g.append(i)}
+const g=row('ფენა და მოქმედება');btn(g,'უკანა ფონზე',e.z=='back',()=>set('z','back'));btn(g,'წინ',e.z!='back',()=>{push();e.z='';D.splice(D.indexOf(e),1);D.push(e);sel=D.length-1;fill();draw()});
+btn(g,'ასლი',false,()=>{push();const n={...e,a:e.a+20,b:e.b+20,c:e.c+20,d:e.d+20};delete n.g;D.push(n);sel=D.length-1;fill();draw()})}
+function figSize(box,e){[['სიგანე ↔','a','c'],['სიმაღლე ↕','b','d']].forEach(([name,p,q])=>{const l=document.createElement('label'),i=document.createElement('input');i.type='number';i.min=1;i.value=Math.round(Math.abs(e[q]-e[p]));
+i.onchange=()=>{if(!(+i.value>0))return;push();e[q]=e[p]+(e[q]<e[p]?-1:1)*+i.value;draw()};i.onkeydown=k=>{if(k.key=='Enter')i.blur()};l.append(name+' (სმ)',i);box.append(l)})}
+const MC=document.createElement('canvas').getContext('2d');
+function noteBox(e){const f=18*(e.sz||1);MC.font=f+'px sans-serif';const w=MC.measureText(e.text||' ').width/2+4;return[e.a-w,e.b-f,e.a+w,e.b+f*.35]}
+const corners=([x,y,u,v])=>[[x,y],[u,y],[u,v],[x,v]];
+const ROOMS=['სამზარეულო','საძინებელი','საერთო ოთახი'];
+const R_=(x,y,w,h,rx=3)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}"/>`,C_=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}"/>`,P_=d=>`<path d="${d}" fill="none"/>`,base=(w,h)=>R_(-w/2,-h/2,w,h);
+const chair=(x,y,back)=>R_(x-21,y-21,42,42,8)+P_(`M${x-19} ${y+back*16}h38`);
+const table=(w,h)=>{const t=h-100,q=w/4;return R_(-w/2,-t/2,w,t,6)+[-q,q].map(x=>chair(x,-h/2+22,-1)+chair(x,h/2-22,1)).join('')};
+const bed=(w,h,n)=>base(w,h)+Array.from({length:n},(_,i)=>R_(-w/2+8+i*(w-8)/n,-h/2+8,(w-8)/n-8,35,8)).join('')+P_(`M${-w/2} ${-h/2+55}h${w}`);
+const sofa=(w,h,n)=>base(w,h)+R_(-w/2,-h/2,w,22)+R_(-w/2,-h/2+22,20,h-22)+R_(w/2-20,-h/2+22,20,h-22)+Array.from({length:n-1},(_,i)=>P_(`M${-w/2+20+(i+1)*(w-40)/n} ${-h/2+22}V${h/2}`)).join('');
+const FURN={
+sink:[0,'ნიჟარა',80,60,(w,h)=>base(w,h)+R_(-w*.35,-h*.3,w*.7,h*.65,10)+C_(0,2,4)+C_(0,-h*.39,3)],
+stove:[0,'ქურა',60,60,(w,h)=>base(w,h)+[-1,1].map(i=>C_(i*w*.22,-h*.22,w*.14)+C_(i*w*.22,h*.22,w*.14)).join('')],
+fridge:[0,'მაცივარი',60,65,(w,h)=>{const r=Math.min(w,h)*.22,y=-h*.07,arm=[0,60,120,180,240,300].map(g=>`<path transform="translate(0 ${y}) rotate(${g})" d="M0 0V${-r}M${-r*.28} ${-r*.95}L0 ${-r*.66}L${r*.28} ${-r*.95}"/>`).join('');
+return R_(-w/2,-h/2,w,h,7)+`<g fill="none" stroke="#1565d8" stroke-width="2.2" stroke-linecap="round">${arm}</g>`+P_(`M${-w/2} ${h/2-13}h${w}`)+R_(w*.08,h/2-9,w*.32,4,2)}],
+cab:[0,'კარადა',60,60,(w,h)=>base(w,h)+P_(`M${-w/2} ${h/2-6}h${w}M-8 ${h/2-3}h16`)],
+dish:[0,'ჭურჭლის მანქანა',60,60,(w,h)=>base(w,h)+C_(0,0,Math.min(w,h)*.32)+P_(`M${-w/2} ${h/2-8}h${w}`)],
+ktable:[0,'სასადილო მაგიდა',120,180,table],
+bed2:[1,'ორადგილიანი საწოლი',160,200,(w,h)=>bed(w,h,2)],
+bed1:[1,'ერთადგილიანი საწოლი',90,200,(w,h)=>bed(w,h,1)],
+ward:[1,'ტანსაცმლის კარადა',180,60,(w,h)=>base(w,h)+P_(`M0 ${-h/2}V${h/2}M-8 ${h/2-10}v8M8 ${h/2-10}v8`)],
+night:[1,'ტუმბო',45,40,(w,h)=>base(w,h)+C_(0,0,9)],
+dress:[1,'კომოდი',120,50,(w,h)=>base(w,h)+P_(`M${-w/6} ${-h/2}V${h/2}M${w/6} ${-h/2}V${h/2}`)],
+desk:[1,'საწერი მაგიდა',120,110,(w,h)=>R_(-w/2,-h/2,w,h-50)+chair(0,h/2-24,1)],
+sofa:[2,'დივანი',220,90,(w,h)=>sofa(w,h,3)],
+corner:[2,'კუთხის დივანი',260,170,(w,h)=>P_(`M${-w/2} ${-h/2}H${w/2}V${h/2}H${w/2-90}V${-h/2+90}H${-w/2}ZM${-w/2+20} ${-h/2+22}H${w/2-20}V${h/2}M${-w/2+20} ${-h/2+22}V${-h/2+90}`)],
+arm:[2,'სავარძელი',90,90,(w,h)=>sofa(w,h,1)],
+coffee:[2,'ჟურნალის მაგიდა',110,60,(w,h)=>R_(-w/2,-h/2,w,h,14)],
+tv:[2,'ტელევიზორის ტუმბო',180,40,(w,h)=>base(w,h)+R_(-w*.36,-4,w*.72,8,1)],
+tvset:[2,'ტელევიზორი',125,12,(w,h)=>R_(-w/2,-h/2,w,h*.6,1)+R_(-w*.12,h*.1,w*.24,h*.4,1)+`<text y="${h/2+17}" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="bold" fill="#17232d" stroke="none">TV</text>`],
+dtable:[2,'სასადილო მაგიდა',160,190,table]};
+const SETS=[[['fridge',0,0],['cab',65,0],['sink',140,0],['dish',215,0],['stove',280,0],['ktable',140,170]],
+[['bed2',0,0],['night',-108,-80],['night',108,-80],['ward',0,215],['dress',210,0,90]],
+[['sofa',0,0,180],['coffee',0,-105],['tv',0,-235],['tvset',0,-235],['arm',-175,-100,270]]];
+const mkF=(k,a,b,r=0)=>({t:'furn',kind:k,a,b,r,w:FURN[k][2],h:FURN[k][3]});
+const fBody=(e,col)=>`<g fill="#fff" stroke="${col||'#5b6772'}" stroke-width="2" stroke-linejoin="round">${(FURN[e.kind]||FURN.cab)[4](e.w,e.h)}</g>`;
+const furnShape=(e,col)=>`<g transform="translate(${e.a} ${e.b}) rotate(${e.r||0})">${fBody(e,col)}</g>`;
+const FADE=['dim','sock','sw','lamp','cable','furn','fig','wall','note'];
+function opOpts(all){const L=all.filter(e=>FADE.includes(e.t));if(!L.length)return;const e=L[0],cur=e.t=='figopt'?last.fig.op:e.op;const g=document.createElement('span');g.dataset.h='გამჭვირვალობა (%)';g.style.cssText='display:flex;flex-direction:column;gap:6px';
+const mk=(type,name)=>{const i=document.createElement('input');i.type=type;i.min=0;i.max=90;i.step=type=='range'?5:1;i.value=Math.round((1-(cur??1))*100);i.setAttribute('aria-label',name);g.append(i);return i},rg=mk('range','გამჭვირვალობა'),num=mk('number','გამჭვირვალობა პროცენტებში');let held=false;
+const set=(v,from)=>{v=Math.max(0,Math.min(90,+v||0));if(!held){push();held=true}const op=(100-v)/100;L.forEach(x=>{x.op=op;if(x.t=='dim')last.dimop=op;if(x.t=='fig')last.fig.op=op});if(from!=rg)rg.value=v;if(from!=num)num.value=v;draw()},end=()=>{held=false;store()};
+rg.oninput=()=>set(rg.value,rg);rg.onchange=end;num.onchange=()=>{set(num.value);end()};num.onkeydown=q=>{if(q.key=='Enter')num.blur()};$('opts').append(g)}
+function furnOpts(e){const real=D.includes(e),box=$('opts'),row=(h,css)=>{const g=document.createElement('span');g.dataset.h=h;g.style.cssText=css;box.append(g);return g},btn=(g,n,on,f)=>{const x=document.createElement('button');x.type='button';x.textContent=n;x.setAttribute('aria-pressed',on);if(on)x.style.outline='2px solid var(--ac)';x.onclick=f;g.append(x);return x};
+if(real){const g=row('მონიშნული: '+FURN[e.kind][1],'display:flex;flex-direction:column;gap:6px');
+btn(g,'⟳ შებრუნება 90°',false,()=>{push();e.r=((e.r||0)+90)%360;store();fill();draw()});
+[['w','სიგანე (სმ)'],['h','სიღრმე (სმ)']].forEach(([k,n])=>{const l=document.createElement('label'),i=document.createElement('input');i.type='number';i.min=10;i.value=e[k];i.onchange=()=>{if(+i.value>=10){push();e[k]=+i.value;store();draw()}};l.append(n,i);g.append(l)});return}
+const tabs=row('ოთახი','display:flex;flex-direction:column;gap:4px');ROOMS.forEach((n,i)=>btn(tabs,n,last.room==i,()=>{last.room=i;last.furn=Object.keys(FURN).find(k=>FURN[k][0]==i);fill()}));
+const g=row('აირჩიე და დააჭირე გეგმაზე','display:grid;grid-template-columns:1fr 1fr;gap:6px');
+for(const[k,[room,name,w,h]]of Object.entries(FURN))if(room==last.room){const x=btn(g,'',last.furn==k,()=>{last.furn=k;fill()}),m=Math.max(w,h)+8;x.innerHTML=`<svg viewBox="${-m/2} ${-m/2} ${m} ${m}" width="64" height="64" aria-hidden="true">${fBody(mkF(k,0,0))}</svg><br>${name}<br><small>${w}×${h}</small>`;x.style.cssText+=';font-size:11px;padding:6px;line-height:1.3'}
+btn(row('მზა ნაკრები','display:flex;flex-direction:column'),ROOMS[last.room]+': მთელი ნაკრების ჩასმა',false,()=>{const r=S.getBoundingClientRect(),cx=snap(view.x+view.w/2),cy=snap(view.y+view.w*r.height/r.width/2),id=Date.now().toString(36);push();const L=SETS[last.room].map(([k,x,y,a])=>({...mkF(k,cx+x-60,cy+y-60,a||0),g:id}));D.push(...L);store();setTool('sel');choose(L)})}
+function shape(e,col){const g=shape0(e,col);return e.t!='fig'&&e.op<1?`<g opacity="${e.op}">${g}</g>`:g}
+function shape0(e,col){
+if(e.t=='furn')return furnShape(e,col);
+if(e.t=='note'&&D[sel]===e)col='';
+if(e.t=='fig')return figShape(e,col);
+if(e.t=='cable')return cableShape(e,col)+typeTag(e)+label(e);
+let g=baseShape(e,col);if(e.col&&!col&&['sw','lamp','note','dim','door','win'].includes(e.t))g=g.replace(/#(14804a|b06f00|7a3fa0|17232d|2387c9)/g,e.col);
+if(!['sock','sw','lamp'].includes(e.t))return g;return(e.sz&&e.t!='sock'?small(e.a,e.b,e.sz,g):g)+label(e)}
+function label(e){const L=String(e.text||'').split(';').map(q=>q.trim()).filter(Boolean);if(!L.length)return'';
+const{t}=e,[a,b]=t=='cable'?halfway(pts(e)):[e.a,e.b],z=t=='cable'?1:e.sz||1,r=t=='cable'?(e.wd||3)/2:t=='lamp'?(e.small=='mid'?13.5:e.small?9:18):11.2,wide=t=='sw'&&(e.n<0||e.n==100);
+const[left,right,up,down]=(t=='sw'?[wide?15:4,15,wide?15:11,wide?15:4]:[r,r,r,r]).map(v=>v*z+5),p=e.tp||'b',col=e.col||{cable:'#d4361f',sock:'#0b62a8',sw:'#14804a',lamp:'#b06f00'}[t];
+return L.map((q,i)=>{const x=p=='l'?a-left:p=='r'?a+right:a,y=p=='b'?b+down+9+13*i:p=='t'?b-up-13*(L.length-1-i):b+4+13*(i-(L.length-1)/2),m=tx(x,y,q,col,11);return p=='l'?m.replace('anchor="middle"','anchor="end"'):p=='r'?m.replace('anchor="middle"','anchor="start"'):m}).join('')}
+function doorOpts(e){const hor=Math.abs(e.c-e.a)>=Math.abs(e.d-e.b),o=e.side||1;
+const group=(h,list)=>{const g=document.createElement('span');g.dataset.h=h;g.style.display='flex';list.forEach(([name,on,fn])=>{const x=document.createElement('button');x.type='button';x.textContent=name;x.setAttribute('aria-pressed',on);x.onclick=()=>{if(!on||h=='სწრაფი ზომა'){push();fn();store();fill();draw()}};g.append(x)});$('opts').append(g)};
+group('სწრაფი ზომა',[60,70,80,90,100].map(v=>[v+' სმ',Math.round(len(e))==v,()=>{const k=v/len(e);e.c=e.a+(e.c-e.a)*k;e.d=e.b+(e.d-e.b)*k}]));
+const open=hor?o*(e.c-e.a)>0:-o*(e.d-e.b)>0,turn=()=>{e.side=-o};
+group('საით იღება',hor?[['↑ ზემოთ',!open,turn],['↓ ქვემოთ',open,turn]]:[['← მარცხნივ',!open,turn],['→ მარჯვნივ',open,turn]]);
+const first=hor?e.a<e.c:e.b<e.d,swap=()=>{[e.a,e.b,e.c,e.d]=[e.c,e.d,e.a,e.b];e.side=-o};
+group('პეტლების მხარე',hor?[['← მარცხნივ',first,swap],['→ მარჯვნივ',!first,swap]]:[['↑ ზემოთ',first,swap],['↓ ქვემოთ',!first,swap]])}
+const typeName=e=>e.kind=='power'?`დენის ${e.cores||3}×${e.sec||2.5} მმ²`:e.kind=='net'?'ინტერნეტი':e.kind=='corr'?`გოფრა Ø${e.dia||20}`:'';
+function typeTag(e){const name=e.tag&&typeName(e);if(!name)return'';const q=pts(e);let i=Math.floor((q.length-1)/2);
+if(q.length<=4){let m=0;for(let k=0;k<q.length-1;k++){const l=Math.hypot(q[k+1][0]-q[k][0],q[k+1][1]-q[k][1]);if(l>m){m=l;i=k}}}
+const[[a,b],[c,d]]=[q[i],q[i+1]],x=(a+c)/2,y=(b+d)/2;let t=Math.atan2(d-b,c-a)*180/Math.PI;if(t>90)t-=180;if(t<=-90)t+=180;
+return`<text x="${x}" y="${y+4}" transform="rotate(${t.toFixed(1)} ${x} ${y})" text-anchor="middle" font-size="11" font-family="sans-serif" fill="${e.col||'#d4361f'}" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">${name}</text>`}
+function tagOpts(e){const g=document.createElement('label'),i=document.createElement('input');i.type='checkbox';i.checked=!!e.tag;i.style.cssText='width:18px!important;height:18px;margin:0';i.style.setProperty('width','18px','important');
+i.onchange=()=>{if(D.includes(e)){push();e.tag=i.checked}last.cable.tag=i.checked;store();fill();draw()};
+g.style.cssText='flex-direction:row;align-items:center;gap:8px';g.append(i,'კაბელის ტიპის წაწერა');$('opts').append(g);
+if(e.tag&&!typeName(e)){const h=document.createElement('small');h.textContent='აირჩიე „ტიპი“, რომ წარწერა გამოჩნდეს';$('opts').append(h)}}
+function sockSize(e){const g=document.createElement('span');g.dataset.h='ზომა';g.style.display='flex';[[.7,'პატარა 8 სმ'],[1,'საშუალო 15 სმ'],[1.5,'დიდი 25 სმ']].forEach(([v,name])=>{const x=document.createElement('button');x.type='button';x.textContent=name;x.setAttribute('aria-pressed',(e.sz||.7)==v);x.onclick=()=>{push();e.sz=v;last.ssz=v;store();fill();draw()};g.append(x)});$('opts').append(g)}
+function textOpts(e){const row=h=>{const g=document.createElement('span');g.dataset.h=h;g.style.display='flex';$('opts').append(g);return g};
+const i=document.createElement('input');let first=true;i.placeholder='მაგ: h=30 სმ; კარიდან 50 სმ';i.setAttribute('aria-label','კომენტარი');i.value=e.text||'';
+i.oninput=()=>{if(first){push();first=false}e.text=i.value;store();draw()};i.onkeydown=q=>{if(q.key=='Enter'||q.key=='Escape')i.blur()};row('კომენტარი (; ახალი ხაზი)').append(i);
+const g=row('კომენტარის მდებარეობა');[['l','← მარცხნივ'],['t','↑ ზემოთ'],['r','→ მარჯვნივ'],['b','↓ ქვემოთ']].forEach(([v,name])=>{const x=document.createElement('button');x.type='button';x.textContent=name;x.setAttribute('aria-pressed',(e.tp||'b')==v);x.onclick=()=>{push();e.tp=v;store();fill();draw()};g.append(x)})}
+function cableShape(e,col){if(e.kind!='corr')return baseShape(e,col);const d='M'+pts(e).join('L'),c=e.col||'#d4361f',w=Math.max(e.wd||3,3)*2.2;
+return (col?`<path d="${d}" fill="none" stroke="${col}" stroke-width="${w+8}" opacity=".35"/>`:'')+`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-dasharray="2.5 1.8"/><path d="${d}" fill="none" stroke="${c}" stroke-width="1"/>`}
+function baseShape(e,col){
+if(e.t=='part')return partShape(e,col);
+const{t,a,b,c,d}=e,mx=(a+c)/2,my=(b+d)/2,k=col||'#17232d';
+if(t=='wall')return `<polygon points="${quad(e,3)}" fill="${e.mat?`url(#${e.mat})`:k}"/>`;
+if(t=='win')return ln(a,b,c,d,'#fff',thick(e))+ln(a,b,c,d,col||'#2387c9',6);
+if(t=='door'){const o=e.side||1,r=len(e),h=(thick(e)-2)/2,f=o*h,g=Math.atan2(d-b,c-a)*180/Math.PI,J=Math.min(10,r/4),S=Math.min(6,J),W=r-2*J;
+const R=(x,y,w,v,fill)=>`<rect x="${x}" y="${Math.min(y,y+v)}" width="${w}" height="${Math.abs(v)}" fill="${fill}" stroke="${k}" stroke-width="1.2"/>`,
+L=(x1,y1,x2,y2,w=1.2,extra='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${k}" stroke-width="${w}" ${extra}/>`;
+return ln(a,b,c,d,'#fff',thick(e))+`<g transform="translate(${a} ${b}) rotate(${g})">`
++[0,r-J].map(x=>R(x+.6,-h+.6,J-1.2,2*h-1.2,'#c8ccd0')).join('')
++[J,r-J-S].map(x=>R(x,f,S,-o*Math.min(5,h),'#fff')).join('')
++[-h,h].map(y=>L(J,y,r-J,y,1.5,'stroke-dasharray="11 8"')).join('')
++L(J,f,J,f+o*W,2)+`<path d="M${J} ${f+o*W}A${W} ${W} 0 0 ${o>0?0:1} ${r-J} ${f}" fill="none" stroke="${k}" stroke-width="1.2"/></g>`}
+if(t=='cable'){const wd=e.wd||3,st=e.st||'dash',path='M'+pts(e).join('L');return (col?`<path d="${path}" fill="none" stroke="${col}" stroke-width="${wd+8}" opacity=".35"/>`:'')+`<path d="${path}" fill="none" stroke="${e.col||'#d4361f'}" stroke-width="${wd}" ${st=='dash'?'stroke-dasharray="12 7"':st=='dot'?`stroke-dasharray="0 ${wd*2.5}" stroke-linecap="round"`:''}/>`}
+if(t=='dim'){const g=dimG(e),[u,v]=g.n,sg=(e.off||0)<0?-1:1,[x,y]=g.txt,s=e.text||'?',hw=s.length*5+4;
+return (e.off?[[a,b,g.p1],[c,d,g.p2]].map(([X,Y,q])=>ln(X+u*sg*6,Y+v*sg*6,q[0]+u*sg*10,q[1]+v*sg*10,k,1)).join(''):'')+ln(...g.p1,...g.p2,k,1.5)+[g.p1,g.p2].map(q=>ln(q[0]-6,q[1]+6,q[0]+6,q[1]-6,k,2.5)).join('')+(g.moved?ln(...g.m,x-hw,y+9,k,1)+ln(x-hw,y+9,x+hw,y+9,k,1):'')+`<g transform="rotate(${g.ang} ${x} ${y})">${tx(x,y+5,s,k)}</g>`}
+if(t=='note')return tx(a,b,e.text,col||e.col||'#7a3fa0',18*(e.sz||1));
+if(t=='sock'){const sc=e.col||'#0b62a8';return small(a,b,({1:15,1.5:25}[e.sz]||8)/26,(col?`<circle cx="${a}" cy="${b}" r="24" fill="${col}" opacity=".3"/>`:'')+`<rect x="${a-13}" y="${b-13}" width="26" height="26" rx="5" fill="#fff" stroke="${sc}" stroke-width="3"/>`+ln(a-5,b-6,a-5,b+6,sc,3)+ln(a+5,b-6,a+5,b+6,sc,3))};
+if(t=='sw')return small(a,b,4/9,(col?`<circle cx="${a}" cy="${b}" r="22" fill="${col}" opacity=".3"/>`:'')+ci(a,b,9,col||'#14804a')+(g=>e.n==100?[0,90,180,270].map(t=>`<g transform="rotate(${t} ${a} ${b})">${g}</g>`).join(''):e.n<0?g+`<g transform="rotate(180 ${a} ${b})">${g}</g>`:g)(ln(a+6,b-6,a+22,b-24,col||'#14804a',3)+[0,1,2,3,4].slice(0,e.n==100?1:Math.abs(e.n||1)).map(i=>ln(a+22-3.5*i,b-24+3.9*i,a+31-3.5*i,b-17+3.9*i,col||'#14804a',3)).join('')));
+if(t=='lamp'){const r=e.small=='mid'?13.5:e.small?9:18,q=r*.7;return ci(a,b,r,col||'#b06f00')+ln(a-q,b-q,a+q,b+q,k,2)+ln(a+q,b-q,a-q,b+q,k,2)}
+return `<rect x="${a-22}" y="${b-14}" width="44" height="28" fill="#fff" stroke="${k}" stroke-width="3"/><path d="M${a-22} ${b+14}L${a+22} ${b-14}V${b+14}Z" fill="${k}"/>`;
+}
+function draw(){
+const r=S.getBoundingClientRect(),h=view.w*(r.height||1)/(r.width||1);
+S.setAttribute('viewBox',`${view.x} ${view.y} ${view.w} ${h}`);
+const order=['wall','door','win','cable'];
+const rank=e=>{if(e.t=='furn')return -.5;if(e.z=='back')return -1;const i=order.indexOf(e.t);return i<0?9:i};
+const list=drag&&drag.n?[...D,...(drag.n.m=='rect'?sides(drag.n):[drag.n])]:D;
+S.innerHTML='<defs>'+PAT+'<pattern id="g" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M10 0V100M20 0V100M30 0V100M40 0V100M60 0V100M70 0V100M80 0V100M90 0V100M0 10H100M0 20H100M0 30H100M0 40H100M0 60H100M0 70H100M0 80H100M0 90H100" stroke="#e8ecf0" stroke-width=".6"/><path d="M50 0V100M0 50H100" stroke="#dbe2e8" stroke-width=".8"/><path d="M100 0H0V100" fill="none" stroke="#c3ced8" stroke-width="1.6"/></pattern></defs><rect x="-3000" y="-3000" width="7000" height="7000" fill="url(#g)"/>'+'<g id="ink">'+list.filter(e=>e.t=='wall').map(e=>`<polygon points="${quad(e,1.5)}" opacity="${e.op??1}" fill="none" stroke="${D[sel]===e||M.includes(e)?'#6965db':'#17232d'}" stroke-width="3"/>`).join('')+[...list].sort((x,y)=>rank(x)-rank(y)).map(e=>shape(e,D[sel]===e||M.includes(e)?'#6965db':'')).join('')+'</g>';
+if(drag&&drag.crop){const[p,q,u,v]=drag.crop;S.innerHTML+=`<rect x="${Math.min(p,u)}" y="${Math.min(q,v)}" width="${Math.abs(u-p)}" height="${Math.abs(v-q)}" fill="none" stroke="#6965db" stroke-width="${2*px()}" stroke-dasharray="8 5"/>`}
+const s=D[sel];if(s&&two.includes(s.t))S.innerHTML+=[[s.a,s.b],[s.c,s.d]].map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="${9*px()}" fill="#6965db" stroke="#fff" stroke-width="${2*px()}"/>`).join('');
+if(D[sel]&&D[sel].t=='dim'){const g=dimG(D[sel]);S.innerHTML+=[[g.off,'#1565d8'],[g.grip,'#14804a']].map(([q,f])=>`<circle cx="${q[0]}" cy="${q[1]}" r="${8*px()}" fill="${f}" stroke="#fff" stroke-width="${2*px()}"/>`).join('')}
+if(D[sel]&&D[sel].t=='note'){const B=noteBox(D[sel]),r=9*px();S.innerHTML+=`<rect x="${B[0]}" y="${B[1]}" width="${B[2]-B[0]}" height="${B[3]-B[1]}" fill="none" stroke="#6965db" stroke-width="${1.5*px()}"/>`+corners(B).map(([x,y],i)=>`<rect x="${x-r/2}" y="${y-r/2}" width="${r}" height="${r}" rx="${2*px()}" fill="#fff" stroke="#6965db" stroke-width="${1.5*px()}" style="cursor:${i%2?'nesw':'nwse'}-resize"/>`).join('')}
+if(isArc(D[sel])){const q=pts(D[sel])[12];S.innerHTML+=`<circle cx="${q[0]}" cy="${q[1]}" r="${10*px()}" fill="#1565d8" stroke="#fff" stroke-width="${2*px()}"/>`}
+if(drag&&drag.n&&drag.typed)S.innerHTML+=tx(drag.n.c,drag.n.d-14*px(),drag.typed+' სმ','#6965db',18*px());
+M=M.filter(e=>D.includes(e));M.forEach(e=>{const[x,y]=mid(e);S.innerHTML+=`<circle cx="${x}" cy="${y}" r="${5*px()}" fill="#6965db"/>`});
+const runs={};D.forEach(e=>{if(e.t=='cable'&&tag(e))runs[tag(e)]=(runs[tag(e)]||0)+measure(e)/100});
+const n=t=>D.filter(e=>e.t==t).length,m=D.filter(e=>e.t=='cable').reduce((s,e)=>s+pts(e).reduce((l,q,i,a)=>i?l+Math.hypot(q[0]-a[i-1][0],q[1]-a[i-1][1]):0,0),0)/100;
+$('info').textContent=`როზეტის წერტილი: ${n('sock')} |${Object.keys(PARTS).map(k=>{const q=D.filter(e=>e.t=='part'&&e.kind==k).length;return q?` ${PARTS[k][0]}: ${q} |`:''}).join('')} ჩამრთველი: ${n('sw')} | სანათი: ${n('lamp')} | კაბელი გეგმაზე: ${m.toFixed(1)} მ (ვერტიკალური ჩასასვლელების გარეშე)${Object.entries(runs).map(([k,v])=>` | ${k}: ${v.toFixed(1)} მ`).join('')}`;
+}
+const pts=e=>{const{a,b,c,d,sh}=e;if(sh=='line')return[[a,b],[c,d]];if(sh!='arc'&&sh!='arc2')return[[a,b],[c,b],[c,d]];
+const s=e.bend??(sh=='arc2'?-.35:.35),x=(a+c)/2-(d-b)*s,y=(b+d)/2+(c-a)*s;return Array.from({length:25},(_,i)=>{const t=i/24,u=1-t;return[u*u*a+2*u*t*x+t*t*c,u*u*b+2*u*t*y+t*t*d]})};
+const isArc=e=>e&&e.t=='cable'&&(e.sh=='arc'||e.sh=='arc2');
+const dimG=e=>{const{a,b,c,d}=e,l=len(e)||1,u=-(d-b)/l,v=(c-a)/l,o=e.off||0,p1=[a+u*o,b+v*o],p2=[c+u*o,d+v*o],m=[(p1[0]+p2[0])/2,(p1[1]+p2[1])/2];
+let ang=Math.atan2(d-b,c-a)*180/Math.PI;if(ang>=90)ang-=180;if(ang<-90)ang+=180;const r=ang*Math.PI/180,moved=Math.hypot(e.nx||0,e.ny||0)>12,txt=[m[0]+Math.sin(r)*13+(e.nx||0),m[1]-Math.cos(r)*13+(e.ny||0)];
+return{n:[u,v],p1,p2,m,txt,moved,ang:moved?0:ang,off:[p1[0]+(p2[0]-p1[0])*.2,p1[1]+(p2[1]-p1[1])*.2],grip:[txt[0],txt[1]-22*px()]}};
+const snap=v=>Math.round(v/5)*5;
+const polar=(fx,fy,x,y)=>{const L=snap(Math.hypot(x-fx,y-fy)),t=Math.round(Math.atan2(y-fy,x-fx)/(Math.PI/12))*Math.PI/12;return[Math.round(fx+L*Math.cos(t)),Math.round(fy+L*Math.sin(t))]};
+const corner=(x,y,skip)=>{for(const e of D)if(e!==skip&&e.t=='wall')for(const q of[[e.a,e.b],[e.c,e.d]])if(Math.hypot(x-q[0],y-q[1])<14*px())return q};
+const align=(x,y,skip)=>{const r=15*px();let X=snap(x),Y=snap(y),bx=r,by=r;for(const e of D){if(e===skip)continue;for(const[u,v]of[[e.a,e.b],[e.c,e.d]]){if(u===undefined)continue;if(Math.abs(u-x)<bx){bx=Math.abs(u-x);X=u}if(Math.abs(v-y)<by){by=Math.abs(v-y);Y=v}}}return[X,Y]};
+const ortho=(fx,fy,x,y,skip)=>{const[X,Y]=align(x,y,skip);return Math.abs(x-fx)>Math.abs(y-fy)?[X,fy]:[fx,Y]};
+const sides=n=>[w(n.a,n.b,n.c,n.b),w(n.c,n.b,n.c,n.d),w(n.c,n.d,n.a,n.d),w(n.a,n.d,n.a,n.b)].map(e=>({...e,mat:n.mat,th:n.th}));
+const px=()=>view.w/(S.getBoundingClientRect().width||1);
+const P=new Map();let pinch=null,space=false;
+const pt=ev=>{const q=new DOMPoint(ev.clientX,ev.clientY).matrixTransform(S.getScreenCTM().inverse());return[q.x,q.y]};
+function dist(e,x,y){
+const seg=(a,b,c,d)=>{const dx=c-a,dy=d-b,t=Math.max(0,Math.min(1,((x-a)*dx+(y-b)*dy)/(dx*dx+dy*dy||1)));return Math.hypot(x-a-t*dx,y-b-t*dy)};
+if(e.t=='fig')return figDist(e,x,y,seg);
+if(e.t=='furn'){const q=(e.r||0)%180!=0,dx=Math.max(Math.abs(x-e.a)-(q?e.h:e.w)/2,0),dy=Math.max(Math.abs(y-e.b)-(q?e.w:e.h)/2,0);return dx||dy?Math.hypot(dx,dy):10*px()}
+if(e.t=='cable')return Math.min(...pts(e).slice(1).map((q,i)=>seg(...pts(e)[i],...q)));
+if(e.t=='dim'){const g=dimG(e);return Math.min(seg(...g.p1,...g.p2),Math.hypot(x-g.txt[0],y-g.txt[1])-8)}
+if(e.t=='note'){const[p,q,u,v]=noteBox(e);return Math.hypot(Math.max(p-x,0,x-u),Math.max(q-y,0,y-v))}
+if(e.t=='door'||e.t=='win'){const r=len(e)||1,ux=(e.c-e.a)/r,uy=(e.d-e.b)/r,X=(x-e.a)*ux+(y-e.b)*uy,Y=(y-e.b)*ux-(x-e.a)*uy,h=(thick(e)-2)/2;
+if(X>=0&&X<=r&&Math.abs(Y)<=h+2)return Math.abs(Y)*.5-.01;
+if(e.t=='door'){const J=Math.min(10,r/4),W=r-2*J,p=X-J,q=Y*(e.side||1)-h,leaf=Math.hypot(p,q-Math.max(0,Math.min(W,q))),arc=p>=0&&q>=0?Math.abs(Math.hypot(p,q)-W):Infinity;return Math.min(leaf,arc,seg(e.a,e.b,e.c,e.d))}}
+return e.c===undefined?Math.hypot(x-e.a,y-e.b)-8:seg(e.a,e.b,e.c,e.d);
+}
+const measure=e=>e.t=='cable'?pts(e).reduce((l,q,i,a)=>i?l+Math.hypot(q[0]-a[i-1][0],q[1]-a[i-1][1]):0,0):len(e);
+function rectOf(w){if(w.t!='wall'||(w.a!=w.c&&w.b!=w.d))return null;
+const W=D.filter(e=>e.t=='wall'),near=(p,q)=>Math.abs(p-q)<1,has=(e,x,y)=>near(e.a,x)&&near(e.b,y)?[e.c,e.d]:near(e.c,x)&&near(e.d,y)?[e.a,e.b]:null,hor=near(w.b,w.d);
+for(const v of W){if(v===w)continue;const o=has(v,w.a,w.b);if(!o||(hor?!near(o[0],w.a)||near(o[1],w.b):!near(o[1],w.b)||near(o[0],w.a)))continue;
+const far=hor?[w.c,o[1]]:[o[0],w.d],start=hor?[w.a,o[1]]:[o[0],w.b];
+if(W.some(u=>{const q=has(u,w.c,w.d);return q&&near(q[0],far[0])&&near(q[1],far[1])})&&W.some(u=>{const q=has(u,...start);return q&&near(q[0],far[0])&&near(q[1],far[1])})){const xs=[w.a,w.c,o[0]],ys=[w.b,w.d,o[1]];return{x0:Math.min(...xs),x1:Math.max(...xs),y0:Math.min(...ys),y1:Math.max(...ys)}}}
+return null}
+function resizeRect(R,wd,ht){const nx=R.x0+wd,ny=R.y0+ht,eq=(p,q)=>Math.abs(p-q)<1,within=(v,l,h)=>v>=l-1&&v<=h+1;
+D.forEach(e=>{if(!['wall','door','win'].includes(e.t))return;for(const[i,j]of[['a','b'],['c','d']]){const x=e[i],y=e[j];if(!within(x,R.x0,R.x1)||!within(y,R.y0,R.y1))continue;if(eq(x,R.x1))e[i]=nx;if(eq(y,R.y1))e[j]=ny}})}
+function rectFields(box,e,R){const mk=(name,val)=>{const l=document.createElement('label'),i=document.createElement('input');i.type='number';i.min=10;i.style.width='6em';i.value=Math.round(val);l.append(name+' (სმ) ',i);box.append(l,' ');return i};
+const a=mk('სიგანე ↔',R.x1-R.x0),b=mk('სიმაღლე ↕',R.y1-R.y0),go=()=>{const p=+a.value,q=+b.value;if(!(p>=10&&q>=10))return;const now=rectOf(e);if(!now)return;push();resizeRect(now,p,q);store();draw()};
+[a,b].forEach(i=>{i.onchange=go;i.onkeydown=k=>{if(k.key=='Enter')i.blur()}})}
+function lenField(e){const box=$('lenbox');box.innerHTML='';if(!e)return;if(e.t=='fig'&&!open2(e)){figSize(box,e);return}const R=rectOf(e);if(R){rectFields(box,e,R);return}const l=document.createElement('label'),i=document.createElement('input');i.type='number';i.min=1;i.style.width='6em';i.value=Math.round(measure(e));
+i.onchange=()=>{const v=+i.value,L=measure(e);if(!(v>0&&L>0))return;push();const k=v/L;e.c=Math.round((e.a+(e.c-e.a)*k)*10)/10;e.d=Math.round((e.b+(e.d-e.b)*k)*10)/10;store();draw()};i.onkeydown=q=>{if(q.key=='Enter')i.blur()};l.append(e.t=='door'?'კარის ზომა (სმ)':(e.t=='fig'?'ხაზი':T[e.t])+': სიგრძე (სმ) ',i);box.append(l,' ')}
+let M=[],solo=-1,tap=[-1e9,0,0];
+const picked=()=>M.length?M:D[sel]?[D[sel]]:[];
+const family=e=>e.g?D.filter(o=>o.g===e.g):[e];
+function choose(list){if(list.length>1){M=list;sel=-1}else{M=[];sel=D.indexOf(list[0])}fill();draw()}
+function hitAt(x,y){let best=14*px(),h=null;for(const e of D){const d=dist(e,x,y);if(d<best){best=d;h=e}}return h}
+const moveStart=(a,b)=>({x:a,y:b,list:picked(),from:picked().map(e=>({...e})),before:JSON.stringify(D)});
+function group(on){const L=picked();if(!L.length||(on&&L.length<2))return;push();const id=Date.now().toString(36);L.forEach(e=>{if(on)e.g=id;else delete e.g});store();choose(L)}
+function multiPanel(){$('prop').hidden=false;['lab','val','ok'].forEach(i=>$(i).hidden=true);$('lenbox').innerHTML='';const box=$('opts');box.innerHTML='';
+const row=()=>{const g=document.createElement('span');g.style.cssText='display:flex;flex-wrap:wrap;gap:4px;margin:3px 0;align-items:center';box.append(g);return g};
+const btn=(g,name,fn)=>{const x=document.createElement('button');x.type='button';x.textContent=name;x.onclick=fn;g.append(x);return x};
+const has=(...t)=>M.some(e=>t.includes(e.t));
+const set=(types,k,v)=>{push();M.forEach(e=>{if(types.includes(e.t))e[k]=v});store();fill();draw()};
+let g=row();g.append(`მონიშნულია: ${M.length} `);btn(g,'დაჯგუფება (Ctrl+G)',()=>group(true));btn(g,'დაშლა (Ctrl+Shift+G)',()=>group(false));
+const C=['fig','cable','sock','part','sw','lamp','note','dim','door','win'];
+if(has(...C)){g=row();g.append('ფერი ');[['#17232d','შავი'],['#0b62a8','ლურჯი'],['#d4361f','წითელი'],['#14804a','მწვანე'],['#e08600','ნარინჯისფერი'],['#8a3fb5','იასამნისფერი']].forEach(([v,name])=>{const x=btn(g,'',()=>set(C,'col',v));x.title=name;x.setAttribute('aria-label',name);x.style.cssText=`background:${v};width:30px;height:30px`})}
+const Z=['sock','part','sw','lamp','note'];
+if(has(...Z)){g=row();g.append('ზომა ');[[.7,'პატარა'],[1,'საშუალო'],[1.5,'დიდი']].forEach(([v,n])=>btn(g,n,()=>set(Z,'sz',v)))}
+if(has('cable')){g=row();g.append('კაბელი ');[[1.5,'წვრილი'],[3,'საშუალო'],[6,'სქელი']].forEach(([v,n])=>btn(g,n,()=>set(['cable'],'wd',v)));[['solid','მთელი'],['dash','წყვეტილი'],['dot','წერტილოვანი']].forEach(([v,n])=>btn(g,n,()=>set(['cable'],'st',v)));
+g=row();g.append('კვეთი ');[.75,1.5,2.5,4,6,10].forEach(v=>btn(g,v+' მმ²',()=>{push();M.forEach(e=>{if(e.t=='cable'){e.kind='power';e.sec=v}});store();fill();draw()}))}
+if(has('wall')){g=row();g.append('კედელი ');[['','შავი'],['bearing','მთავარი'],['brick','აგური'],['concrete','ბეტონი'],['gypsum','გიფსოკარდონი']].forEach(([v,n])=>btn(g,n,()=>set(['wall'],'mat',v)));g.append(' სისქე ');[7.5,10,12,20,25,38].forEach(v=>btn(g,String(v),()=>set(['wall'],'th',v)))}
+if(has('sock','part','note','sw','lamp','cable')){g=row();const i=document.createElement('input');i.placeholder='საერთო კომენტარი';i.setAttribute('aria-label','საერთო კომენტარი');i.onchange=()=>set(['sock','part','note','sw','lamp','cable'],'text',i.value);i.onkeydown=q=>{if(q.key=='Enter')i.blur()};g.append(i)}opOpts(M)}
+function fill(){if(M.length>1){multiPanel();return}const e=D[sel]||(tool=='cable'?last.cable:tool=='wall'?{t:'wallopt'}:tool=='mat'?{t:'matopt'}:tool=='fig'?{t:'figopt'}:tool=='furn'?{t:'furnopt'}:null),ok=e&&(e.t=='note'||e.t=='dim'),long=e&&D.includes(e)&&two.includes(e.t),pick=e&&['sw','lamp','sock','cable','wall','wallopt','part','matopt','note','fig','figopt','furn','furnopt'].includes(e.t);$('prop').hidden=!(ok||pick||long);lenField(long&&e);['lab','val','ok'].forEach(i=>$(i).hidden=!ok);$('opts').innerHTML='';if(pick)options(e);if(e&&D.includes(e))opOpts([e]);if(e&&e.t=='door'&&D.includes(e))doorOpts(e);if(e&&e.t=='cable')tagOpts(e);if(e&&e.t=='sock'&&D.includes(e))sockSize(e);if(D.includes(e)&&['sock','sw','lamp','cable'].includes(e.t))textOpts(e);if(!ok)return;const free=e.t=='note'||e.t=='dim';$('val').value=free?e.text:Math.round(len(e));$('lab').textContent=e.t=='note'?'კომენტარის ტექსტი':e.t=='dim'?'ზომის წარწერა':T[e.t]+': სიგრძე (სმ)'}
+S.onpointerdown=ev=>{
+const[x,y]=pt(ev);let a=snap(x),b=snap(y);if(ev.shiftKey&&tool!='sel')[a,b]=align(x,y);S.setPointerCapture(ev.pointerId);
+P.set(ev.pointerId,[ev.clientX,ev.clientY]);
+if(P.size>1){if(drag&&drag.orig)D[sel]=drag.orig;drag=null;pinch=two2();draw();return}
+const pan=()=>({cx:ev.clientX,cy:ev.clientY,view:{...view}});
+if(tool=='hand'||ev.button>0||space){drag=pan();return}
+if(tool=='crop'){drag={crop:[x,y,x,y]};return}
+if(tool=='note'){const h=hitAt(x,y);if(h&&h.t=='note'){setTool('sel');choose(family(h))}}
+if(tool=='sel'){
+const h=hitAt(x,y);
+const dbl=!ev.shiftKey&&ev.timeStamp-tap[0]<400&&Math.hypot(ev.clientX-tap[1],ev.clientY-tap[2])<8;tap=[dbl?-1e9:ev.timeStamp,ev.clientX,ev.clientY];
+if(dbl&&h&&h.g&&M.includes(h)){M=[];sel=solo=D.indexOf(h);drag=null;fill();draw();return}
+if(ev.shiftKey){drag={multi:'shift',h,rx:x,ry:y,cx:ev.clientX,cy:ev.clientY,...moveStart(a,b)};return}
+const inSolo=solo>=0&&sel===solo&&D[solo]&&dist(D[solo],x,y)<20*px();if(!inSolo)solo=-1;
+if(!inSolo&&h&&(M.includes(h)||h.g)){if(!M.includes(h))choose(family(h));if(M.length>1){drag={multi:'move',...moveStart(a,b)};return}}
+M=[];
+if(D[sel]&&D[sel].t=='note'){const C=corners(noteBox(D[sel])),i=C.findIndex(q=>Math.hypot(x-q[0],y-q[1])<14*px());if(i>=0){drag={size:true,from:C[i],fix:C[(i+2)%4],orig:{...D[sel]},before:JSON.stringify(D)};return}}
+if(D[sel]&&D[sel].t=='dim'){const g=dimG(D[sel]),near=q=>Math.hypot(x-q[0],y-q[1])<15*px(),m=near(g.off)?'off':near(g.grip)||near(g.txt)?'num':'';if(m){drag={dim:m,x,y,orig:{...D[sel]},before:JSON.stringify(D)};return}}
+const s=D[sel];if(isArc(s)){const q=pts(s)[12];if(Math.hypot(x-q[0],y-q[1])<20*px()){drag={bend:true,orig:{...s},before:JSON.stringify(D)};return}}
+if(s&&two.includes(s.t)){const end=[[s.a,s.b],[s.c,s.d]].findIndex(q=>Math.hypot(x-q[0],y-q[1])<18*px());if(end>=0){drag={end,orig:{...s},before:JSON.stringify(D)};return}}
+let best=14*px();sel=-1;D.forEach((e,i)=>{const d=dist(e,x,y);if(d<best){best=d;sel=i}});if(inSolo)sel=solo;
+drag={x:a,y:b,cx:ev.clientX,cy:ev.clientY,view:{...view},orig:sel<0?null:{...D[sel]},before:JSON.stringify(D)};fill();
+}else if(two.includes(tool)){const q=tool=='wall'&&corner(x,y),A=q?q[0]:a,B=q?q[1]:b;drag={n:{t:tool,a:A,b:B,c:A,d:B,...(tool=='cable'?last.cable:{}),...(tool=='fig'?last.fig:{}),...(tool=='wall'?{m:last.wm,mat:last.mat,th:last.th}:{})}}}
+else if(tool=='furn'){push();D.push(mkF(last.furn,a,b));setTool('sel');sel=D.length-1;fill();store()}
+else{push();D.push({t:tool=='mat'?'part':tool,a,b,...(tool=='mat'?{kind:last.kind,col:last.pcol,sz:last.psz}:{}),...(tool=='note'?{text:'კომენტარი'}:tool=='sw'?{n:last.sw}:tool=='lamp'?{small:last.small,col:last.lcol}:tool=='sock'?{col:last.scol,sz:last.ssz}:{})});if(['sw','lamp','sock','mat'].includes(tool)){sel=D.length-1;fill()}if(tool=='note'){sel=D.length-1;setTool('sel');fill();$('val').select()}store()}
+draw();
+};
+const last={room:0,furn:'sink',fig:{kind:'rect',col:'#17232d',bg:'',wd:3,st:'solid',round:false,op:1},cable:{t:'cable',col:'#d4361f',wd:3,st:'dash',sh:'ortho'},sw:1,sock:1,small:'mid',wm:'axis',kind:'panel',pcol:'#17232d',psz:1,ssz:.7,mat:'',th:7.5};
+function cableOpts(e){const cur={col:'#d4361f',wd:3,st:'dash',sh:'ortho',kind:'',cores:3,sec:2.5,dia:20,...e};
+[['kind',[['','აღუნიშნავი'],['power','დენის'],['net','ინტერნეტი'],['corr','გოფრა']]],...(cur.kind=='power'?[['cores',[1,2,3,4].map(v=>[v,v+' წვერი'])],['sec',[.75,1.5,2.5,4,6,10].map(v=>[v,v+' მმ²'])]]:cur.kind=='corr'?[['dia',[16,20,25,32].map(v=>[v,'Ø'+v])]]:[]),['sh',[['ortho','└ კუთხით'],['arc','◠ რკალი'],['arc2','◡ რკალი შებრუნებული'],['line','╱ სწორი']]],['col',[['#d4361f','წითელი'],['#1565d8','ლურჯი'],['#14804a','მწვანე'],['#e08600','ნარინჯისფერი'],['#8a3fb5','იასამნისფერი'],['#17232d','შავი']]],['wd',[[1.5,'წვრილი'],[3,'საშუალო'],[6,'სქელი']]],['st',[['solid','მთელი'],['dash','წყვეტილი'],['dot','წერტილოვანი']]]].forEach(([k,list])=>{const g=document.createElement('span');g.style.cssText='display:inline-block;margin:2px 10px 2px 0';list.forEach(([v,name])=>{const x=document.createElement('button');x.type='button';x.setAttribute('aria-pressed',cur[k]===v);if(k=='col'){x.title=name;x.setAttribute('aria-label',name);x.style.cssText=`background:${v};width:30px;height:30px;margin-right:3px;border:3px solid ${cur.col===v?'var(--tx)':'var(--pn)'}`}else x.textContent=name;x.onclick=()=>{if(D.includes(e))push();e[k]=last.cable[k]=v;if(k=='sh')delete e.bend;store();fill();draw()};g.append(x)});$('opts').append(g)})}
+function noteOpts(e){const set=(k,v)=>{push();e[k]=v;store();fill();draw()},g=document.createElement('span');g.style.cssText='display:flex;flex-wrap:wrap;gap:4px;margin:3px 0;align-items:center';
+[['#7a3fa0','იასამნისფერი'],['#17232d','შავი'],['#0b62a8','ლურჯი'],['#d4361f','წითელი'],['#14804a','მწვანე'],['#e08600','ნარინჯისფერი']].forEach(([v,name])=>{const x=document.createElement('button'),on=(e.col||'#7a3fa0')==v;x.type='button';x.title=name;x.setAttribute('aria-label',name);x.setAttribute('aria-pressed',on);x.style.cssText=`background:${v};width:30px;height:30px;border:3px solid ${on?'var(--tx)':'var(--pn)'}`;x.onclick=()=>set('col',v);g.append(x)});
+[[.6,'პატარა'],[1,'საშუალო'],[1.6,'დიდი'],[2.4,'ძალიან დიდი']].forEach(([v,name])=>{const x=document.createElement('button');x.type='button';x.textContent=name;x.setAttribute('aria-pressed',(e.sz||1)==v);x.onclick=()=>set('sz',v);g.append(x)});$('opts').append(g);
+if(D.includes(e)){const l=document.createElement('label'),i=document.createElement('input');i.type='number';i.min=7;i.max=216;i.value=Math.round(18*(e.sz||1));i.onchange=()=>{if(+i.value>0)set('sz',Math.max(.4,Math.min(12,+i.value/18)))};i.onkeydown=q=>{if(q.key=='Enter')i.blur()};l.append('ტექსტის ზომა',i);$('opts').append(l)}}
+function options(e){if(e.t=='furn'||e.t=='furnopt')return furnOpts(e);if(e.t=='fig'||e.t=='figopt')return figOpts(e);if(e.t=='note')return noteOpts(e);
+if(e.t=='lamp'){[['#b06f00','ყავისფერი'],['#17232d','შავი'],['#0b62a8','ლურჯი'],['#d4361f','წითელი'],['#14804a','მწვანე'],['#8a3fb5','იასამნისფერი']].forEach(([v,name])=>{const x=document.createElement('button'),on=(e.col||'#b06f00')==v;x.type='button';x.title=name;x.setAttribute('aria-label',name);x.setAttribute('aria-pressed',on);x.style.cssText=`background:${v};width:30px;height:30px;margin-right:3px;border:3px solid ${on?'var(--tx)':'var(--pn)'}`;x.onclick=()=>{push();e.col=last.lcol=v;store();fill();draw()};$('opts').append(x)})}if(e.t=='part'||e.t=='matopt')return partOpts(e);if(e.t=='cable')return cableOpts(e);
+if(e.t=='sock'){const i=document.createElement('input');let first=true;i.style.width='min(26em,90vw)';i.placeholder='მაგ: 3 ცალი; h=30 სმ; კარიდან 50 სმ';i.setAttribute('aria-label','როზეტის კომენტარი');i.value=e.text||'';i.oninput=()=>{if(first){push();first=false}e.text=i.value;store();draw()};i.onkeydown=q=>{if(q.key=='Enter'||q.key=='Escape')i.blur()};
+[['#0b62a8','ლურჯი'],['#d4361f','წითელი'],['#14804a','მწვანე'],['#e08600','ნარინჯისფერი'],['#8a3fb5','იასამნისფერი'],['#17232d','შავი']].forEach(([v,name])=>{const x=document.createElement('button');x.type='button';x.title=name;x.setAttribute('aria-label',name);const on=(e.col||'#0b62a8')==v;x.setAttribute('aria-pressed',on);x.style.cssText=`background:${v};width:30px;height:30px;margin-right:3px;border:3px solid ${on?'var(--tx)':'var(--pn)'}`;x.onclick=()=>{push();e.col=last.scol=v;store();fill();draw()};$('opts').append(x)});return}
+if(e.t=='wallopt'){[['axis','│ სწორი'],['angle','∠ კუთხით'],['rect','▭ მართკუთხედი']].forEach(([v,name])=>{const x=document.createElement('button');x.type='button';x.textContent=name;x.setAttribute('aria-pressed',last.wm==v);x.onclick=()=>{last.wm=v;fill();draw()};$('opts').append(x,' ')});wallStyle(e);return}
+if(e.t=='wall'){wallStyle(e);const l=document.createElement('label'),i=document.createElement('input');i.type='number';i.style.width='5em';i.value=(Math.round(Math.atan2(e.b-e.d,e.c-e.a)*180/Math.PI)+360)%360;
+i.onchange=()=>{if(i.value==='')return;push();const t=+i.value*Math.PI/180,L=len(e);e.c=Math.round(e.a+L*Math.cos(t));e.d=Math.round(e.b-L*Math.sin(t));store();draw()};i.onkeydown=k=>{if(k.key=='Enter')i.blur()};l.append('კუთხე (°) ',i);$('opts').append(l);return}const k=e.t=='lamp'?'small':'n';(k=='n'?[[1,'1 კლავიში'],[2,'2 კლავიში'],[3,'3 კლავიში'],[4,'4 კლავიში'],[5,'5 კლავიში'],[-1,'1 რევერსიული'],[-2,'2 რევერსიული'],[-3,'3 რევერსიული'],[100,'შუა გადამრთველი']]:[[false,'დიდი სანათი'],['mid','საშუალო სანათი'],[true,'პატარა სანათი']]).forEach(([v,name])=>{const x=document.createElement('button');x.type='button';x.textContent=name;x.setAttribute('aria-pressed',(e[k]||(k=='n'?1:false))===v);x.onclick=()=>{push();e[k]=v;last[k=='n'?e.t:k]=v;store();fill();draw()};$('opts').append(x,' ')})}
+function two2(){const[m,n]=[...P.values()];return{x:(m[0]+n[0])/2,y:(m[1]+n[1])/2,d:Math.hypot(m[0]-n[0],m[1]-n[1])||1}}
+function panBy(dx,dy){view.x+=dx*px();view.y+=dy*px();draw()}
+S.onpointermove=ev=>{
+if(P.has(ev.pointerId))P.set(ev.pointerId,[ev.clientX,ev.clientY]);
+if(pinch){if(P.size>1){const q=two2();panBy(pinch.x-q.x,pinch.y-q.y);zoom(pinch.d/q.d);pinch=q}return}
+if(!drag)return;const[x,y]=pt(ev);
+if(drag.multi){if(drag.multi=='shift'&&!drag.mode){if(Math.hypot(ev.clientX-drag.cx,ev.clientY-drag.cy)<6)return;drag.mode=drag.h&&drag.list.includes(drag.h)?'move':'box'}
+if(drag.mode=='box'){drag.crop=[drag.rx,drag.ry,x,y]}else{let dx=snap(x)-drag.x,dy=snap(y)-drag.y;if(ev.shiftKey){if(Math.abs(dx)>Math.abs(dy))dy=0;else dx=0}drag.list.forEach((e,i)=>{const o=drag.from[i];e.a=o.a+dx;e.b=o.b+dy;if(o.c!==undefined){e.c=o.c+dx;e.d=o.d+dy}})}draw();return}
+if(drag.crop){drag.crop[2]=x;drag.crop[3]=y}
+else if(drag.n){const n=drag.n;n.c=snap(x);n.d=snap(y);const q=n.t=='wall'&&corner(x,y);if(n.m=='rect'){if(q)[n.c,n.d]=q}else if(n.m=='angle'){[n.c,n.d]=q||polar(n.a,n.b,x,y)}else if(n.t!='cable'&&n.t!='fig'){if(Math.abs(n.c-n.a)>Math.abs(n.d-n.b))n.d=n.b;else n.c=n.a}
+if(ev.shiftKey&&n.t=='fig'){if(open2(n))[n.c,n.d]=ortho(n.a,n.b,x,y);else{const k=Math.max(Math.abs(n.c-n.a),Math.abs(n.d-n.b));n.c=n.a+(n.c<n.a?-k:k);n.d=n.b+(n.d<n.b?-k:k)}}else if(ev.shiftKey)[n.c,n.d]=n.m=='rect'?align(x,y):ortho(n.a,n.b,x,y);drag.raw=[n.c,n.d];applyTyped()}
+else if(drag.dim){const e=D[sel],o=drag.orig;if(drag.dim=='off'){const[u,v]=dimG(e).n;e.off=snap((x-e.a)*u+(y-e.b)*v)}else{e.nx=(o.nx||0)+x-drag.x;e.ny=(o.ny||0)+y-drag.y}}
+else if(drag.size){const e=D[sel],o=drag.orig,[fx,fy]=drag.fix,dx=drag.from[0]-fx,dy=drag.from[1]-fy,z=o.sz||1,k=Math.max(.4/z,Math.min(12/z,((x-fx)*dx+(y-fy)*dy)/(dx*dx+dy*dy||1)));e.sz=z*k;e.a=fx+(o.a-fx)*k;e.b=fy+(o.b-fy)*k;fill()}
+else if(drag.bend){const e=D[sel],dx=e.c-e.a,dy=e.d-e.b,v=2*((y-(e.b+e.d)/2)*dx-(x-(e.a+e.c)/2)*dy)/(dx*dx+dy*dy||1);e.bend=Math.max(-2,Math.min(2,v))}
+else if(drag.end!==undefined){const e=D[sel],g=drag.orig,i=drag.end;let X=snap(x),Y=snap(y);const fx=i?g.a:g.c,fy=i?g.b:g.d;if(e.t=='wall'&&(g.a!=g.c&&g.b!=g.d)){[X,Y]=corner(x,y,e)||polar(fx,fy,x,y)}else if(e.t!='cable'&&e.t!='fig'){if(Math.abs(X-fx)>Math.abs(Y-fy))Y=fy;else X=fx}if(ev.shiftKey)[X,Y]=ortho(fx,fy,x,y,e);if(i){e.c=X;e.d=Y}else{e.a=X;e.b=Y}fill()}
+else if(drag.orig){const g=drag.orig,e=D[sel];let dx=snap(x)-drag.x,dy=snap(y)-drag.y;if(ev.shiftKey){const h=Math.abs(dx)>Math.abs(dy),[X,Y]=align(g.a+dx,g.b+dy,e);if(h){dx=X-g.a;dy=0}else{dx=0;dy=Y-g.b}}e.a=g.a+dx;e.b=g.b+dy;if(g.c!==undefined){e.c=g.c+dx;e.d=g.d+dy}}
+else{const k=drag.view.w/(S.getBoundingClientRect().width||1);view.x=drag.view.x-(ev.clientX-drag.cx)*k;view.y=drag.view.y-(ev.clientY-drag.cy)*k}
+draw();
+};
+S.oncontextmenu=e=>e.preventDefault();
+S.onpointerup=S.onpointercancel=ev=>{
+P.delete(ev.pointerId);if(P.size<2)pinch=null;
+finish()};
+function finish(){
+if(!drag)return;
+if(drag.multi){const g=drag;drag=null;
+if(g.mode=='box'){const[p,q,u,v]=g.crop,inside=(X,Y)=>X>=Math.min(p,u)&&X<=Math.max(p,u)&&Y>=Math.min(q,v)&&Y<=Math.max(q,v);const add=D.filter(e=>inside(e.a,e.b)&&(e.c===undefined||inside(e.c,e.d))).flatMap(family);choose([...new Set([...g.list,...add])])}
+else if(g.multi=='shift'&&!g.mode){if(g.h){const fam=family(g.h);choose(g.list.includes(g.h)?g.list.filter(e=>!fam.includes(e)):[...new Set([...g.list,...fam])])}}
+else{if(g.before!=JSON.stringify(D))H.push(g.before);store();draw()}
+return}
+if(drag.crop){const[p,q,u,v]=drag.crop;drag=null;setTool('sel');if(Math.abs(u-p)>20&&Math.abs(v-q)>20)png([Math.min(p,u),Math.min(q,v),Math.abs(u-p),Math.abs(v-q)]);return}
+if(drag.n&&drag.n.m=='rect'){const n=drag.n;if(Math.abs(n.c-n.a)>=20&&Math.abs(n.d-n.b)>=20){push();D.push(...sides(n))}}
+else if(drag.n){if(len(drag.n)>=10){push();const n=drag.n;delete n.m;if(n.t=='dim'){n.text='';n.op=last.dimop}D.push(n);if(n.t=='cable'){sel=D.length-1;fill()}if(n.t=='dim'){sel=D.length-1;fill();$('val').focus()}if(n.t=='door'){sel=D.length-1;fill()}if(n.t=='fig'){setTool('sel');sel=D.length-1;fill()}}}
+else if(drag.orig&&drag.before!=JSON.stringify(D))H.push(drag.before);
+drag=null;store();draw();
+}
+function applyTyped(){const n=drag.n,[X,Y]=drag.raw||[n.a,n.b];n.c=X;n.d=Y;const[p,q]=(drag.typed||'').split('x').map(Number);if(!(p>0))return;
+let dx=X-n.a,dy=Y-n.b;if(n.m=='rect'||n.t=='fig'&&!open2(n)){if(n.t=='fig'&&!(q>0)){n.c=n.a+(dx<0?-p:p);n.d=n.b+(dy<0?-p:p);return}n.c=n.a+(dx<0?-p:p);if(q>0)n.d=n.b+(dy<0?-q:q);return}
+if(n.t=='cable'&&(n.sh||'ortho')=='ortho'){if(Math.abs(dx)>=Math.abs(dy))dy=0;else dx=0}
+if(!dx&&!dy)dx=1;const L=Math.hypot(dx,dy);n.c=Math.round(n.a+dx/L*p);n.d=Math.round(n.b+dy/L*p)}
+addEventListener('keydown',ev=>{if(!drag||!drag.n)return;const k=ev.key;let t=drag.typed||'';
+if(/^[0-9.]$/.test(k))t+=k;else if(ev.code=='KeyX'||k=='*'||k==' '||k=='Tab')t+=t&&!t.includes('x')?'x':'';else if(k=='Backspace')t=t.slice(0,-1);else if(k=='Enter'){ev.preventDefault();ev.stopImmediatePropagation();finish();return}else if(k=='Escape'){drag=null;draw();ev.stopImmediatePropagation();return}else return;
+ev.preventDefault();ev.stopImmediatePropagation();drag.typed=t;applyTyped();draw()},true);
+function setTool(k){tool=k;if(k!='sel'){sel=-1;M=[]}S.style.cursor=k=='hand'?'grab':k=='sel'?'default':'crosshair';[...$('tools').children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.k==k));draw()}
+const KEY={sel:'A',hand:'D',wall:'Q',door:'W',win:'E',sock:'Z',sw:'X',lamp:'C',mat:'V',cable:'S',dim:'R',note:'T',fig:'F',crop:'G',furn:'B'};
+const ICON={sel:'M5 3l14 8-6 2-3 6z',hand:'M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3',wall:'M3 5h18v14H3zM3 12h18M10 5v7M15 12v7',door:'M6 21V3l11 3v15M3 21h18M13 12v1',win:'M4 4h16v16H4zM12 4v16M4 12h16',sock:'M7 3h10a4 4 0 014 4v10a4 4 0 01-4 4H7a4 4 0 01-4-4V7a4 4 0 014-4zM9 9v6M15 9v6',sw:'M7 14a3 3 0 100 6 3 3 0 000-6M9 15L17 4l4 3',lamp:'M12 4a8 8 0 100 16 8 8 0 000-16M6.5 6.5l11 11M17.5 6.5l-11 11',mat:'M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8',cable:'M4 19c0-9 16-5 16-14M2 19h4M18 5h4',dim:'M3 7v10M21 7v10M3 12h18M6 9l-3 3 3 3M18 9l3 3-3 3',note:'M4 4h16v12H11l-5 4v-4H4zM8 9h8M8 12h5',fig:'M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6-4.5-4.2 6.1-.7z',crop:'M6 2v16h16M2 6h16v16',furn:'M5 11V7a2 2 0 012-2h10a2 2 0 012 2v4M3 11h3v3h12v-3h3v7H3zM5 18v2M19 18v2'};
+for(const k in T){const x=document.createElement('button');x.textContent=T[k];x.dataset.k=k;x.onclick=()=>{setTool(k);fill()};x.type='button';{const h=document.createElement('small');h.textContent=KEY[k];x.append(h);x.insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[k]}"/></svg>`);x.title=T[k]+' ('+KEY[k]+')'}$('tools').append(x)}
+const done=()=>{sel=-1;M=[];fill();store();draw()};
+$('undo').onclick=()=>{if(H.length){D=JSON.parse(H.pop());done()}};
+const del=()=>{if(M.length){push();D=D.filter(e=>!M.includes(e));done()}else if(sel>=0){push();D.splice(sel,1);done()}};
+$('del').onclick=del;
+$('ok').onclick=()=>{const e=D[sel],v=$('val').value.trim();if(!e||(!v&&e.t!='dim'))return;
+if(e.t=='note'||e.t=='dim'){push();e.text=v;$('val').blur()}else if(e.c!==undefined&&e.t!='cable'&&+v>0){push();const k=+v/(len(e)||1);e.c=Math.round(e.a+(e.c-e.a)*k);e.d=Math.round(e.b+(e.d-e.b)*k)}
+store();fill();draw()};
+$('val').onkeydown=e=>{if(e.key=='Enter')$('ok').click()};
+addEventListener('keydown',e=>{if(e.target.tagName!='INPUT'&&(e.key=='Delete'||e.key=='Backspace'))del()});
+addEventListener('keydown',ev=>{
+if(ev.ctrlKey||ev.metaKey||ev.altKey||ev.target.tagName=='INPUT'||drag)return;
+const k=Object.keys(KEY).find(k=>ev.code=='Key'+KEY[k]);if(k){ev.preventDefault();setTool(k);fill();draw()}});
+addEventListener('keydown',ev=>{if((ev.ctrlKey||ev.metaKey)&&ev.code=='KeyG'){ev.preventDefault();group(!ev.shiftKey)}});
+{const b=document.createElement('button');b.type='button';b.textContent='Hotkey';b.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h20v12H2zM6 10h.1M10 10h.1M14 10h.1M18 10h.1M7 14h10"/></svg>');
+b.onclick=()=>{const rows=[...Object.keys(KEY).map(k=>[KEY[k],T[k]]),['Ctrl + S','შენახვა ახალ ფაილად'],['Ctrl + G','დაჯგუფება'],['Ctrl + Shift + G','ჯგუფის დაშლა'],['Delete / Backspace','მონიშნულის წაშლა'],['Shift + დაჭერა','ობიექტის დამატება / მოკლება მონიშვნაში'],['Shift + გადათრევა ცარიელზე (არჩევა)','ჩარჩოთი მონიშვნა'],['Shift + ხაზვა / გადაადგილება','ჰორიზონტალური და ვერტიკალური გასწორება'],['Tab / Shift + Tab','უახლოესი / წინა ელემენტი'],['Esc','მონიშვნის მოხსნა, ხაზვის გაუქმება'],['ციფრები ხაზვისას','ზუსტი სიგრძე (სმ)'],['Tab, x, * ან Space ხაზვისას','მართკუთხედის გვერდების გამყოფი'],['Enter','ზომის ან ტექსტის დადასტურება'],['Space + გადათრევა','ნახაზის გადაადგილება'],['მარჯვენა / შუა ღილაკით გადათრევა','ნახაზის გადაადგილება'],['ბორბალი / Shift + ბორბალი','გადაადგილება ვერტიკალურად / ჰორიზონტალურად'],['Ctrl + ბორბალი','მასშტაბი']];
+$('keyrows').innerHTML=rows.map(([k,d])=>`<tr style="border-bottom:1px solid var(--ln)"><td style="padding:5px 10px 5px 0"><b>${k}</b></td><td>${d}</td></tr>`).join('');$('keys').showModal()};$('tools').append(b)}
+addEventListener('keydown',ev=>{if($('keys').open&&ev.key!='Escape'&&ev.key!='Tab'&&ev.key!='Enter'&&ev.key!=' ')ev.stopImmediatePropagation()},true);
+let trail=[];
+const mid=e=>e.c===undefined?[e.a,e.b]:[(e.a+e.c)/2,(e.b+e.d)/2];
+addEventListener('keydown',ev=>{
+if(ev.key=='Escape'&&sel>=0){sel=-1;document.activeElement.blur();fill();draw();return}
+if(ev.key!='Tab'||sel<0||!D[sel])return;
+ev.preventDefault();document.activeElement.blur();
+if(trail[trail.length-1]!==D[sel])trail=[D[sel]];
+if(ev.shiftKey){if(trail.length>1)trail.pop()}else{
+if(trail.length>=D.length)trail=[D[sel]];
+const[x,y]=mid(D[sel]),far=e=>Math.hypot(mid(e)[0]-x,mid(e)[1]-y);
+const next=D.filter(e=>!trail.includes(e)).sort((m,n)=>far(m)-far(n))[0];if(next)trail.push(next)}
+sel=D.indexOf(trail[trail.length-1]);if(tool!='sel'){const keep=sel;setTool('sel');sel=keep}fill();draw()});
+const zoom=k=>{const nw=Math.max(100,Math.min(4000,view.w*k)),r=S.getBoundingClientRect(),q=r.height/r.width;view.x+=(view.w-nw)/2;view.y+=(view.w-nw)*q/2;view.w=nw;draw()};
+$('zi').onclick=()=>zoom(.8);$('zo').onclick=()=>zoom(1.25);
+S.addEventListener('wheel',e=>{e.preventDefault();if(e.ctrlKey||e.metaKey)zoom(Math.exp(Math.max(-30,Math.min(30,e.deltaY))*.005));else{const k=e.deltaMode?30:1;panBy((e.shiftKey?e.deltaY:e.deltaX)*k,(e.shiftKey?0:e.deltaY)*k)}},{passive:false});
+addEventListener('keydown',e=>{if(e.code=='Space'&&e.target.tagName!='INPUT'){e.preventDefault();space=true}});addEventListener('keyup',e=>{if(e.code=='Space')space=false});
+$('ex').onclick=()=>{push();D=mig(sample());done()};
+$('clr').onclick=()=>{push();D=[];done()};
+function fit(){const r=S.getBoundingClientRect(),q=r.height/r.width;view.w=Math.max(800,680/q);view.x=300-view.w/2;view.y=250-view.w*q/2;draw()}
+addEventListener('resize',draw);fit();setTool('sel');
+function down(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+const stamp=()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');return`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}_${z(d.getHours())}-${z(d.getMinutes())}-${z(d.getSeconds())}`};
+function saveHtml(){const json=JSON.stringify(D),safe=json.replace(/</g,'\\u003c');
+const out='<!doctype html>\n'+SRC.replace(/(<script type="application\/json" id="data">)[\s\S]*?(<\/script>)/,(m,a,b)=>a+safe+b);
+down(new Blob([out],{type:'text/html'}),'gegma_'+stamp()+'.html');saved=json}
+function pdf(cv){const jpg=atob(cv.toDataURL('image/jpeg',.95).split(',')[1]),land=cv.width>cv.height,W=land?842:595,H=land?595:842,
+k=Math.min((W-40)/cv.width,(H-40)/cv.height),w=cv.width*k,h=cv.height*k,cm=`q ${w.toFixed(2)} 0 0 ${h.toFixed(2)} ${((W-w)/2).toFixed(2)} ${((H-h)/2).toFixed(2)} cm /I Do Q`;
+const objs=['<</Type/Catalog/Pages 2 0 R>>','<</Type/Pages/Kids[3 0 R]/Count 1>>',`<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${W} ${H}]/Resources<</XObject<</I 4 0 R>>>>/Contents 5 0 R>>`,
+`<</Type/XObject/Subtype/Image/Width ${cv.width}/Height ${cv.height}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${jpg.length}>>\nstream\n${jpg}\nendstream`,`<</Length ${cm.length}>>\nstream\n${cm}\nendstream`];
+let o='%PDF-1.4\n';const at=objs.map((b,i)=>{const p=o.length;o+=`${i+1} 0 obj\n${b}\nendobj\n`;return p});const x=o.length;
+o+='xref\n0 6\n0000000000 65535 f \n'+at.map(p=>String(p).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<</Size 6/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`;
+return new Blob([Uint8Array.from(o,c=>c.charCodeAt(0))],{type:'application/pdf'})}
+function png(box){const keep=sel,km=M;sel=-1;M=[];draw();
+if(!box){if(!D.length){sel=keep;draw();return}const q=$('ink').getBBox();box=[q.x-30,q.y-30,q.width+60,q.height+60]}
+const c=S.cloneNode(true);sel=keep;M=km;draw();const k=Math.min(3,4000/Math.max(box[2],box[3]));
+c.setAttribute('viewBox',box.join(' '));c.setAttribute('width',Math.round(box[2]*k));c.setAttribute('height',Math.round(box[3]*k));c.removeAttribute('style');c.querySelector('[fill="url(#g)"]').remove();
+const img=new Image();img.onload=()=>{const cv=document.createElement('canvas');cv.width=img.width;cv.height=img.height;const g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,cv.width,cv.height);g.drawImage(img,0,0);if($('fmt').value=='pdf')down(pdf(cv),'gegma_'+stamp()+'.pdf');else cv.toBlob(b=>down(b,'gegma_'+stamp()+'.png'))};
+img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(c))}
+saved=JSON.stringify(D);
+const dirty=()=>JSON.stringify(D)!=saved;
+$('save').onclick=saveHtml;$('png').onclick=()=>png();
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.code=='KeyS'){e.preventDefault();saveHtml()}});
+addEventListener('beforeunload',e=>{if(dirty()){e.preventDefault();e.returnValue=''}});
+const bye=()=>{saved=JSON.stringify(D);window.close();$('info').textContent='შეგიძლია ჩანართი დახურო.'};
+$('close').onclick=()=>{if(dirty()){$('ask').returnValue='';$('ask').showModal()}else bye()};
+$('ask').onclose=()=>{const v=$('ask').returnValue;if(v=='yes'){saveHtml();setTimeout(bye,500)}else if(v=='no')bye()};
+
+{const svg=d=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+const mk=(tag,id,cls)=>{const x=document.createElement(tag);x.id=id;if(cls)x.className=cls;if(tag=='button')x.type='button';document.body.append(x);return x};
+const old=$('undo').parentNode,dock=mk('div','dock','isle'),zm=mk('div','zoom','isle'),menu=mk('div','menu');menu.hidden=true;
+const icon=(b,d,name)=>{b.innerHTML=svg(d);b.title=name;b.setAttribute('aria-label',name);return b};
+const mb=icon(mk('button','mb'),'M4 6h16M4 12h16M4 18h16','მენიუ'),pal=icon(mk('button','pal'),'M12 3a9 9 0 100 18c2 0 2-1.500 1.500-2.500S14 16 16 16h2c2 0 3-1.500 3-4 0-5-4-9-9-9zM7.500 11h.1M10 7.500h.1M14.500 7.500h.1','თვისებები');
+dock.append(mb,pal,icon($('del'),'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6','წაშლა'),icon($('undo'),'M9 7L4 12l5 5M4 12h10a6 6 0 016 6','უკან'));
+const zpc=mk('button','zpc');zpc.title='მთლიანზე მორგება';zpc.onclick=fit;zm.append($('zo'),zpc,$('zi'));
+const hk=[...$('tools').children].pop();hk.title='Hotkey';
+for(const[b,d,name]of[[$('ex'),'M4 4h16v16H4zM4 10h16M10 10v10','ნიმუში'],[$('clr'),'M6 3h9l4 4v14H6zM12 10v7M9 13.500h7','ახალი'],[$('save'),'M5 4h11l3 3v13H5zM8 4v5h7M8 20v-6h8v6','შენახვა (Ctrl+S)'],[$('png'),'M12 4v11M7 10l5 5 5-5M5 20h14','მთლიანის ექსპორტი'],[hk,'M2 6h20v12H2zM6 10h.1M10 10h.1M14 10h.1M18 10h.1M7 14h10','Hotkey'],[$('close'),'M6 6l12 12M18 6L6 18','დახურვა']]){b.innerHTML=svg(d)+name;menu.append(b);if(b.id=='png')menu.insertBefore($('fmt'),b)}
+old.remove();
+const openMenu=v=>{menu.hidden=!v;mb.setAttribute('aria-expanded',v)};
+mb.onclick=()=>openMenu(menu.hidden);
+menu.addEventListener('click',e=>{if(e.target.closest('button'))openMenu(false)});
+addEventListener('pointerdown',e=>{if(!menu.contains(e.target)&&!mb.contains(e.target))openMenu(false)},true);
+addEventListener('keydown',e=>{if(e.key=='Escape')openMenu(false)});
+const showProp=v=>{document.body.classList.toggle('noprop',!v);pal.setAttribute('aria-expanded',v)};
+pal.onclick=()=>showProp(document.body.classList.contains('noprop'));showProp(innerWidth>800);
+const HEAD=[[/^(შავი)$/,'მასალა'],[/^აღუნიშნავი/,'ტიპი'],[/წვერი/,'წვერები'],[/მმ²/,'კვეთი'],[/^Ø/,'დიამეტრი'],[/^└/,'ფორმა'],[/^წვრილი/,'სისქე'],[/^მთელი/,'ხაზის სტილი'],[/^პატარა$/,'ზომა'],[/^│/,'ხაზვის რეჟიმი'],[/კლავიში/,'კლავიშები'],[/სანათი$/,'სანათის ზომა'],[/^ფარი/,'ობიექტი']];
+const box=$('opts'),mo=new MutationObserver(()=>{mo.disconnect();let run=null;
+for(const n of[...box.childNodes]){if(n.nodeName=='BUTTON'){if(!run){run=document.createElement('span');box.insertBefore(run,n)}run.append(n)}else if(n.nodeType==1)run=null}
+for(const g of box.querySelectorAll(':scope>span')){const f=g.firstChild;if(!f||g.dataset.h)continue;if(f.nodeType==3&&f.textContent.trim()){g.dataset.h=f.textContent.trim();f.remove();continue}
+const b=g.querySelector('button');if(!b)continue;g.dataset.h=b.style.background&&!b.textContent?'ფერი':(HEAD.find(([r])=>r.test(b.textContent))||[,''])[1]}
+mo.observe(box,{childList:true})});mo.observe(box,{childList:true});
+const pc=()=>zpc.textContent=Math.round(100/px())+'%';new MutationObserver(pc).observe(S,{attributes:true,attributeFilter:['viewBox']});
+$('tools').addEventListener('click',e=>{if(e.target.closest('[data-k=fig],[data-k=furn]'))showProp(true)});
+fit();fill();pc()}
+</script>
+</body>
+</html>
